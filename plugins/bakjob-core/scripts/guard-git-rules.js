@@ -7,15 +7,31 @@ const path = require("path");
 // Commands that create commits on the checked-out branch. `pull` is left out
 // on purpose: a protected base branch must still be updatable.
 const COMMIT_CREATING_COMMANDS = new Set(["commit", "merge", "rebase", "cherry-pick", "revert", "am"]);
+// Finishing or backing out of an operation a `git pull` started must stay
+// possible on a protected branch, or a conflicted pull leaves it stuck.
+const SEQUENCE_CONTROL_FLAGS = new Set(["--abort", "--quit", "--skip", "--continue"]);
 const GIT_OPTIONS_WITH_VALUE = new Set(["-C", "-c", "--git-dir", "--work-tree", "--namespace"]);
+const PUSH_OPTIONS_WITH_VALUE = new Set(["-o", "--push-option", "--receive-pack", "--exec", "--repo"]);
+const GH_OPTIONS_WITH_VALUE = new Set(["-R", "--repo", "--hostname"]);
 const CHANGE_DIRECTORY_COMMANDS = new Set(["cd", "set-location", "sl", "pushd", "push-location"]);
 const SEGMENT_SEPARATORS = /&&|\|\||;|\||\r?\n/;
+const ESCAPED_SPACE = "\u0001";
 
 // Splitting on separators inside quotes would turn a commit message or an
-// issue body into fake commands, so quoted text is masked first. A heredoc
-// body is dropped for the same reason: it is data, never a command.
+// issue body into fake commands, so quoted text is masked first. Heredoc and
+// PowerShell here-string bodies are dropped for the same reason: they are
+// data, never commands, and may contain lone apostrophes that would break
+// the quote masking.
 function stripHeredocBodies(command) {
-  return command.replace(/<<-?\s*['"]?(\w+)['"]?[^\n]*\n[\s\S]*?\n\s*\1\s*(?=\n|$)/g, "");
+  return command
+    .replace(/<<-?\s*['"]?(\w+)['"]?[^\n]*\n[\s\S]*?\n\s*\1\s*(?=\n|$)/g, "")
+    .replace(/@'\r?\n[\s\S]*?\r?\n'@/g, "''")
+    .replace(/@"\r?\n[\s\S]*?\r?\n"@/g, '""');
+}
+
+// PowerShell escapes a quote with a backtick; it doesn't end the string.
+function dropEscapedQuotes(command) {
+  return command.replace(/`["']/g, "");
 }
 
 function maskQuoted(command) {
@@ -23,13 +39,18 @@ function maskQuoted(command) {
 }
 
 function splitIntoSegments(command) {
-  return maskQuoted(stripHeredocBodies(command)).split(SEGMENT_SEPARATORS);
+  return maskQuoted(dropEscapedQuotes(stripHeredocBodies(command))).split(SEGMENT_SEPARATORS);
 }
 
 function tokenize(segment) {
-  const tokens = (segment.match(/"[^"]*"|'[^']*'|\S+/g) || []).map((token) => token.replace(/^["']|["']$/g, ""));
+  const tokens = (segment.replace(/\\ /g, ESCAPED_SPACE).match(/"[^"]*"|'[^']*'|\S+/g) || []).map((token) =>
+    token.replace(/^["']|["']$/g, "").split(ESCAPED_SPACE).join(" "),
+  );
+  // A subshell or group, `(cd x && git commit)`, still runs its commands.
+  if (tokens.length) tokens[0] = tokens[0].replace(/^(\$\(|\(|\{)+/, "");
+  if (tokens.length) tokens[tokens.length - 1] = tokens[tokens.length - 1].replace(/[)}]+$/, "");
   // PowerShell's call operator and inline env assignments are not the command.
-  while (tokens.length && (tokens[0] === "&" || /^\w+=/.test(tokens[0]))) tokens.shift();
+  while (tokens.length && (tokens[0] === "" || tokens[0] === "&" || /^\w+=/.test(tokens[0]))) tokens.shift();
   return tokens;
 }
 
@@ -39,7 +60,7 @@ function toNativePath(target) {
 }
 
 function resolveDirectory(base, target) {
-  return path.resolve(base, toNativePath(target));
+  return target ? path.resolve(base, toNativePath(target)) : base;
 }
 
 function protectionFor(config, repoName) {
@@ -55,6 +76,16 @@ function isProtected(branch, protection) {
   return protection.branches.has(branch) || protection.prefixes.some((prefix) => branch.startsWith(prefix));
 }
 
+// The arguments that aren't flags, with the values of flags that take one removed.
+function positionalArgs(args, optionsWithValue) {
+  const positional = [];
+  for (let index = 0; index < args.length; index++) {
+    if (optionsWithValue.has(args[index])) index++;
+    else if (!args[index].startsWith("-")) positional.push(args[index]);
+  }
+  return positional;
+}
+
 function parseGitInvocation(tokens, cwd) {
   let directory = cwd;
   let index = 1;
@@ -67,12 +98,16 @@ function parseGitInvocation(tokens, cwd) {
 
 function pushTargets(args, branch, protection) {
   if (args.includes("--all") || args.includes("--mirror")) return [...protection.branches];
-  const refspecs = args.filter((arg) => !arg.startsWith("-")).slice(1);
+  const refspecs = positionalArgs(args, PUSH_OPTIONS_WITH_VALUE).slice(1);
   if (refspecs.length === 0) return [branch];
   return refspecs.map((refspec) => {
     const destination = refspec.replace(/^\+/, "").split(":").pop().replace(/^refs\/heads\//, "");
-    return destination === "HEAD" ? branch : destination;
+    return destination === "HEAD" || destination === "@" ? branch : destination;
   });
+}
+
+function createsCommit(subcommand, args) {
+  return COMMIT_CREATING_COMMANDS.has(subcommand) && !args.some((arg) => SEQUENCE_CONTROL_FLAGS.has(arg));
 }
 
 function gitViolation(tokens, cwd, config, git) {
@@ -80,7 +115,7 @@ function gitViolation(tokens, cwd, config, git) {
   const branch = git.currentBranch(directory);
   const protection = protectionFor(config, git.repoName(directory));
 
-  if (COMMIT_CREATING_COMMANDS.has(subcommand) && isProtected(branch, protection)) {
+  if (createsCommit(subcommand, args) && isProtected(branch, protection)) {
     return `git ${subcommand} on the protected branch ${branch}. Create or switch to a branch of your own first.`;
   }
   if (subcommand === "push") {
@@ -92,8 +127,10 @@ function gitViolation(tokens, cwd, config, git) {
 
 function isPullRequestMerge(tokens) {
   if (!/^gh(\.exe)?$/i.test(tokens[0])) return false;
-  if (tokens[1] === "pr" && tokens[2] === "merge") return true;
-  return tokens[1] === "api" && tokens.some((token) => /\/pulls\/\d+\/merge$/.test(token));
+  const [command, subcommand] = positionalArgs(tokens.slice(1), GH_OPTIONS_WITH_VALUE);
+  if (command === "pr" && subcommand === "merge") return true;
+  if (command !== "api") return false;
+  return tokens.some((token) => /\/pulls\/\d+\/merge$/.test(token) || /mergePullRequest/.test(token));
 }
 
 function findViolation(command, cwd, config, git) {

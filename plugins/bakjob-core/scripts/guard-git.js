@@ -39,16 +39,28 @@ function readConfig(projectDir) {
   }
 }
 
+function readInput() {
+  const raw = fs.readFileSync(0, "utf8").trim();
+  return raw ? JSON.parse(raw) : {};
+}
+
+function block(reason) {
+  process.stderr.write(`Blocked by the git guard (.claude/git-guard.json): ${reason}\n`);
+  process.exit(BLOCK_EXIT_CODE);
+}
+
 function main() {
-  const input = JSON.parse(fs.readFileSync(0, "utf8"));
-  const cwd = input.cwd || process.cwd();
-  const config = readConfig(process.env.CLAUDE_PROJECT_DIR || cwd);
+  const config = readConfig(process.env.CLAUDE_PROJECT_DIR || process.cwd());
   if (!config) return;
 
-  const violation = findViolation((input.tool_input || {}).command, cwd, config, git);
-  if (violation) {
-    process.stderr.write(`Blocked by the git guard (.claude/git-guard.json): ${violation}\n`);
-    process.exit(BLOCK_EXIT_CODE);
+  // Any exit code other than 2 lets the command run, so an unexpected error
+  // must block rather than crash: a guard that fails open isn't a guard.
+  try {
+    const input = readInput();
+    const violation = findViolation((input.tool_input || {}).command, input.cwd || process.cwd(), config, git);
+    if (violation) block(violation);
+  } catch (error) {
+    block(`the guard could not check this command (${error.message}). Run it in a simpler form, or ask the user.`);
   }
 }
 

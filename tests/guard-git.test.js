@@ -76,6 +76,43 @@ test("text inside quotes or a heredoc is data, not a command", () => {
   assert.equal(check("git commit -m 'fix && git push origin main'"), null);
 });
 
+test("finishing or aborting a pull on a protected branch is allowed", () => {
+  for (const sub of ["merge --abort", "rebase --abort", "rebase --continue", "cherry-pick --quit", "rebase --skip"]) {
+    assert.equal(check(`git ${sub}`, onMain), null, sub);
+  }
+});
+
+test("subshells and escaped spaces still reach the right repository", () => {
+  const git = fakeGit({ [ROOT]: "feature/x", [SIBLING]: "main", [path.resolve("/work/my repo")]: "main" });
+  assert.match(check("(cd ../api && git commit -m y)", git), /main/);
+  assert.match(check("{ cd ../api; git commit -m y; }", git), /main/);
+  assert.match(check("cd ../my\\ repo && git commit -m y", git), /main/);
+});
+
+test("push options with values don't hide the target", () => {
+  assert.match(check("git push -o ci.skip origin", onMain), /main/);
+  assert.match(check("git push --push-option ci.skip origin main"), /main/);
+  assert.match(check("git push origin @:main"), /main/);
+});
+
+test("gh flags before or between the subcommands don't hide a merge", () => {
+  assert.match(check("gh -R o/r pr merge 12"), /human merges/);
+  assert.match(check("gh pr -R o/r merge 12"), /human merges/);
+  assert.match(check("gh api graphql -f query='mutation { mergePullRequest(input: {}) { clientMutationId } }'"), /human merges/);
+});
+
+test("PowerShell here-strings and escaped quotes are data", () => {
+  assert.equal(check("git commit -m @'\nIt's done\ngit push origin main\n'@"), null);
+  assert.equal(check('git commit -m @"\nsay "hi"; git push origin main\n"@'), null);
+  assert.equal(check('Write-Output "a`"; git push origin main; `""'), null);
+});
+
+test("malformed git invocations don't crash", () => {
+  assert.doesNotThrow(() => check("git -C"));
+  assert.doesNotThrow(() => check("git"));
+  assert.doesNotThrow(() => check(undefined));
+});
+
 test("an empty config protects nothing", () => {
   assert.equal(check("git commit -m x", onMain, {}), null);
   assert.equal(check("git push origin main", onMain, {}), null);
