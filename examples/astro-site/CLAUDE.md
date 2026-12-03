@@ -111,6 +111,14 @@ bad. Then ask for an explicit confirmation before proceeding.
 - **Comments explain WHY, never WHAT.** A comment justifying a non-obvious
   constraint, a workaround, or a subtle invariant is worth writing. A
   comment restating what the next line does is not.
+- **Write down what was hard to find out.** When something took long to
+  understand, behaves oddly, or rests on an answer from outside the code
+  (a vendor's support reply, undocumented behaviour, an error code that
+  means something else than it says, the reason the simpler solution is
+  wrong), put a short comment on the line where it matters, with the date
+  and the source. Nobody should have to repeat a long investigation a month
+  later. Something that spans several files goes in the docs instead. No
+  personal data or secrets in these notes.
 - **Consistent formatting**, matching whatever the surrounding file already
   does. Do not introduce a second style into a file that already has one.
 - **No half-finished implementations.** A feature either works end to end
@@ -120,6 +128,19 @@ bad. Then ask for an explicit confirmation before proceeding.
 - Where this ever conflicts with a project-specific hard rules doc, the
   project-specific rules win, because they encode lessons that project
   already paid for.
+
+---
+
+## Review before reporting
+
+- **After a build step whose tests are green**, run the `reviewer` agent on
+  that step's diff before reporting it done or moving on. Fix what it finds
+  and say what was left unfixed and why.
+- **Before the user decides on a plan** that touches core logic, money or
+  stored data, let `reviewer` (or `architect`) read the plan. A plan can be
+  wrong in a way green tests never show.
+- Never say something is tested unless it ran. Keep "tests green" and
+  "checked by hand" apart.
 
 ---
 
@@ -146,7 +167,8 @@ Enabled in `.claude/settings.json`; invoke them directly instead of
 re-deriving their logic:
 
 - **`bakjob-core`**: `git-checkpoint`, `vault-update`, `new-decision`,
-  `architect` for hard plans, `test-runner` for build, typecheck and lint.
+  `architect` for hard plans, `reviewer` after each build step, `explain`
+  for terms, `test-runner` for build, typecheck and lint.
 - **`bakjob-web`**: `design-taste-frontend` and `redesign-skill` for the
   look, `visual-check` after every UI change, `seo-a11y-auditor` against
   `docs/quality-targets.md`, `web-deploy` for Netlify.
