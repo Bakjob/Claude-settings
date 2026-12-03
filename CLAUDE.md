@@ -86,6 +86,7 @@ Run these before calling a change done:
   `project-facts.md`; a new value a skill needs gets added there first.
 - A skill that ships HTML/JS (like `artifact-question-desk`) still passes
   `node --check` on its script.
+- `node --test` passes (the tests in `tests/`, e.g. for the git guard).
 
 ---
 

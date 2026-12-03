@@ -22,8 +22,31 @@ bootstrapped.
     `git remote get-url origin`).
   - Linear: workspace slug, team, project, issue prefix, and the foundational
     blocker issues once they exist.
-- **"Git workflow" section:** branch naming, who merges, what Claude may do
-  without asking.
+- **"Git workflow" section:** the base branch (default `main`; `reviewer`
+  and `security-reviewer` diff against it), branch naming, who merges, what
+  Claude may do without asking.
+- **How the user wants things explained** (optional, used by `explain`): a
+  line such as "new to the domain, use analogies" in the user's working
+  style.
+
+## `.claude/git-guard.json` (optional)
+
+Read by `bakjob-core`'s git guard hook: `protectedBranches`,
+`protectedPrefixes`, `blockPrMerge` and optional per-repository `repos`
+overrides, as [generate.md](generate.md) step 6 shows. Without the file the
+hook does nothing. It must agree with the "Git workflow" section of
+`CLAUDE.md`.
+
+## `DOCS/security.md` (optional)
+
+Known security weaknesses that aren't fixed yet, one row each: where, what,
+severity. `security-reviewer` checks changes against it and suggests adding
+new findings. Absent means none are recorded.
+
+## `DOCS/glossary.md` (optional)
+
+The project's domain terms as a two-column table (term, meaning and where it
+lives in the code). `explain` reads it first and adds missing terms.
 
 ## `DOCS/hard-rules.md`
 

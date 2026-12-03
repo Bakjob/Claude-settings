@@ -73,8 +73,8 @@ Confirm `TARGET` with the user in round 1 before writing anything.
 
 5. **Verify.** No `[BRACKETED_PLACEHOLDER]` may remain in any generated
    file (grep for `\[[A-Z][A-Z0-9_]+[^]]*\]`; skip the copied `bootstrap`
-   skill, whose templates keep theirs), `.claude/settings.json` must parse as
-   JSON, in copy mode must list no `bakjob` plugin, in plugin mode must list
+   skill, whose templates keep theirs), `.claude/settings.json` (and
+   `.claude/git-guard.json`, if written) must parse as JSON, in copy mode must list no `bakjob` plugin, in plugin mode must list
    the enabled plugins, and every fact [project-facts.md](project-facts.md)
    names for the accepted plugins must be present. In copy mode, every skill
    and agent of the accepted plugins must exist under `.claude/`. Fix

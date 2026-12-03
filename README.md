@@ -115,7 +115,7 @@ website never loads game tools:
 | Plugin | Installed | What it brings |
 |---|---|---|
 | `bakjob-surdeg` | once, by you | `bootstrap`, `feed`, `doctor` |
-| `bakjob-core` | per project | git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a config-value auditor, the question desk artifact |
+| `bakjob-core` | per project | git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a reviewer and a security reviewer for diffs and plans, explanations of domain terms, a config-value auditor, the question desk artifact, a git guard hook (blocks commits and pushes to the branches you protect, and PR merges when you merge) |
 | `bakjob-github` | per project, GitHub Issues | the issue → PR → review loop with `gh` |
 | `bakjob-linear` | per project, Linear | the same loop through Linear MCP |
 | `bakjob-game` | per project, games | engine rules for Godot / Unity / Phaser / Bevy, a performance auditor against your frame budget, playtests that split provable checks from feel, an accessibility checklist, releases to itch.io and Steam |

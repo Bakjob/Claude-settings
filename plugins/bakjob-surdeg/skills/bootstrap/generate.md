@@ -33,7 +33,12 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   build what was asked. Drop the `artifact-question-desk` sentence if the
   user chose terminal questions.
 - **Clean code:** keep it for "The template's clean code standard"; for "Lighter", keep only
-  the names, no-dead-code and comments-explain-why bullets.
+  the names, no-dead-code, comments-explain-why and write-down-what-was-hard
+  bullets.
+- **Review before reporting:** keep it when `bakjob-core` is enabled. Drop
+  the security bullet for a project with no login, users or personal data
+  (a static site, a single-player game); add it back with `feed` when that
+  changes. Without `bakjob-core`, keep only the last bullet.
 - **Git workflow:** rewrite the bullets to match the answers, not the
   template's defaults: branch strategy, who merges, what Claude may do
   without asking, commit style, PR title convention. If there is no git,
@@ -138,6 +143,9 @@ For each plugin the user accepted in round 12, copy from
 - every `skills/<name>/` folder, whole (including `references/` and any
   `.html`), to `TARGET/.claude/skills/<name>/`
 - every `agents/*.md` to `TARGET/.claude/agents/`
+- every file in `scripts/` to `TARGET/.claude/scripts/` (`bakjob-core`'s git
+  guard); its hook is registered in step 6, since a copied `hooks/hooks.json`
+  is never loaded
 
 Also copy the three skills of `bakjob-surdeg` (`bootstrap`, `feed`,
 `doctor`) to `TARGET/.claude/skills/`, folder names unchanged (`feed` and
@@ -237,6 +245,58 @@ If Formatter = Yes, add a hook that formats each file Claude edits (needs
 
 Swap the formatter for the stack: `gdformat` (Godot, gdtoolkit), `dotnet
 format` (Unity/C#), `cargo fmt` (Rust).
+
+### Git guard
+
+Only when `bakjob-core` is enabled and Branches is not "Straight to main".
+Write `TARGET/.claude/git-guard.json`:
+
+```json
+{
+  "protectedBranches": ["main"],
+  "protectedPrefixes": [],
+  "blockPrMerge": true
+}
+```
+
+- `protectedBranches`: `main` plus any other long-lived branch the git
+  workflow names (a `dev` or `staging` branch, release branches as a
+  `protectedPrefixes` entry such as `release/`).
+- `blockPrMerge`: `true` when Merge = "Always me", otherwise `false`.
+- `repos` (optional): per-repository overrides keyed by the repository's
+  folder name, e.g. `{ "api": { "protectedBranches": ["main", "dev"] } }`.
+  Needed only when Claude works in several repositories from one folder.
+
+`bakjob-core` ships the hook; in plugin mode nothing else is needed. In copy
+mode, add it to `TARGET/.claude/settings.json` yourself:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v node >/dev/null 2>&1; then node \"$CLAUDE_PROJECT_DIR/.claude/scripts/guard-git.js\"; fi",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The guard needs Node. Run `node --version`; if it fails, still write the
+file, and tell the user the guard stays inactive until Node is installed
+(the hook skips itself rather than erroring on every command).
+
+In `CLAUDE.md`'s "Git workflow" section, add: "A hook enforces this
+(`.claude/git-guard.json`). Never try to get around it; if it blocks
+something that should be allowed, say so and change the file with the
+user."
 
 ## 7. Git files
 
