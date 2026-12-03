@@ -94,6 +94,11 @@ One section per command group, each with the exact command:
   where they're set, deploy and rollback steps, and post-launch steps
   (search console). Used by `static-site-deploy` and `web-deploy`.
 
+## `DOCS/architecture/` (optional)
+
+How the parts of the system connect, from round 10's extra folders.
+`impact` and `architect` read it when it exists.
+
 ## `DOCS/map/` (optional)
 
 One file per code repository: `checked_against` (the commit the file was

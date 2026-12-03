@@ -24,6 +24,9 @@ Ask together, in one message:
 
 ## Round 2: Kind of project
 
+*Up to seven questions: ask Kind, Team, Phase and Layout in one call, then
+the follow-ups that apply (Setup commits, Live, People) in a second.*
+
 - **Q Kind:** What kind of project is it?
   [Website (content, marketing, portfolio) · Web app (login, data, backend) · Game · Other (CLI, library, tool)]
 - **Q Team:** Who works in it?

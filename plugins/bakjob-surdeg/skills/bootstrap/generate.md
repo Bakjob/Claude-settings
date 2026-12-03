@@ -22,7 +22,7 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   not `vault//hard-rules.md`) and `` `vault/` `` in running text.
   `[HARD_RULES_FILE]` is `hard-rules.md`, `[RUNNING_FILE]` is `running.md`
   (both created in step 3). [examples/](https://github.com/Bakjob/Claude-settings/tree/main/examples)
-  shows two filled-in results.
+  shows three filled-in results.
 - **Language rule:** state the four languages separately (code, docs, UI,
   commits) plus the chat language. Drop the em dash line if the user dropped
   that rule.
@@ -33,7 +33,10 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   build what was asked. Drop the `artifact-question-desk` sentence if the
   user chose terminal questions.
 - **Careful: this system already works:** keep it only when Live is yes
-  (`bakjob-live` enabled); otherwise delete the section. `[SHARED_CODE]`
+  and `bakjob-live` is enabled. If Live is yes but the user dropped
+  `bakjob-live` in round 12, keep the section without the `impact` and
+  `try-locally` mentions (the warning's "Could affect" is then found by
+  hand); otherwise delete it. `[SHARED_CODE]`
   is the confirmed list of shared code, `[SENSITIVE_AREAS]` the Sensitive
   areas answer in plain words. With an Integration branch, fill
   `[INTEGRATION_BRANCH]` and `[RELEASE_BRANCH]` (usually `main`); without
@@ -49,8 +52,10 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   language:
   - analogies: "Explain new terms briefly when they come up, with an
     everyday analogy or a well-known idiom first, then the real explanation.
-    Use the `explain` skill." Also add "the user is new to the domain" to
-    the first paragraph's context.
+    Use the `explain` skill." In per-person mode this bullet, like every
+    pick, goes in that person's own subsection, with "new to the domain"
+    in it; otherwise also add "the user is new to the domain" to the first
+    paragraph's context.
   - code changes: "After changing code, show the most important parts as
     short snippets with `path:line` and one line on what they do. Only the
     core (new logic, changed conditions, new routes or fields), not

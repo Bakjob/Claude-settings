@@ -16,6 +16,8 @@
   "permissions": {
     "additionalDirectories": ["../harbor-api", "../harbor-web"],
     "allow": [
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff:*)",
       "Bash(npm run lint:*)",
       "Bash(npm test:*)",
       "Bash(npm run check:*)",

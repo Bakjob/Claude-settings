@@ -25,7 +25,7 @@ type or shape, or changed behaviour: each breaks different callers.
 
 Start with the project's own description of how its parts connect: the
 "Repositories" section of `CLAUDE.md` if Claude works across several
-repositories, and `DOCS/architecture/` or a codebase map if the docs folder has
+repositories, and `DOCS/map/` or `DOCS/architecture/` if the docs folder has
 one. Then search every place that could hold a caller:
 
 | The change is to | Search |
@@ -37,8 +37,8 @@ one. Then search every place that could hold a caller:
 | A config value or environment variable | Example env files, CI workflows, deploy and infrastructure config, every read of the name |
 | A scheduled job, queue or webhook | What triggers it, what it writes, who reads that |
 
-If the project has more than one long-lived branch that ships (a second
-product, a release branch), search there too without switching:
+If the project has more than one long-lived branch that ships (a release
+branch, a long-lived variant for one customer or platform), search there too without switching:
 `git grep -n "<pattern>" origin/<branch> -- <path>`.
 
 For many repositories or a wide search, hand the list above to a search
@@ -56,9 +56,9 @@ One row per place:
 
 | Place | Affected? | Why |
 |---|---|---|
-| `web/pages/orders.vue:42` | Affected | Reads `order.totalPrice`, which is renamed |
-| `web/store/orders.js:18` | Not affected | Fetches the list but never reads the field |
-| `jobs/invoice.ts` | Unsure | Builds the URL dynamically at `:60` |
+| `client/src/OrderList.tsx:42` | Affected | Reads `order.totalPrice`, which is renamed |
+| `client/src/useOrders.ts:18` | Not affected | Fetches the list but never reads the field |
+| `worker/receipts.py` | Unsure | Builds the URL dynamically at `:60` |
 
 Then:
 

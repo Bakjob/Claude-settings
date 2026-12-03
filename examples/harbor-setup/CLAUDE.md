@@ -2,7 +2,7 @@
 
 Online bookings for a small marina: guest-dock nights and seasonal berths,
 paid by card. Live since 2025 with real boat owners and real payments. Two
-developers. Code in `harbor-api` (Node 22, Express, Postgres) and
+developers. Code in `harbor-api` (Python 3.12, FastAPI, Postgres) and
 `harbor-web` (SvelteKit); this folder holds only the Claude setup.
 
 This file is process and collaboration context: how to work in this repo,
@@ -86,7 +86,7 @@ _Sam fills this in: how they want Claude to work._
 
 - **Code, identifiers and comments:** English.
 - **Docs and the vault:** English.
-- **Booking site and emails:** Swedish and English (i18n).
+- **Booking site and emails:** Finnish, Swedish and English (i18n).
 - **Commit messages, issues and PRs:** English.
 - **Talking to the user:** the language they write in.
 
@@ -245,15 +245,16 @@ with full visibility: **warn and wait for a go-ahead** before any of these:
 - Changing existing code beyond what the task needs, or in more files than
   it reasonably needs
 - Changing data models, schemas or indexes (data already stored is affected)
-- Changing shared code many places use: middleware, `src/auth/`, `src/lib/`, `src/config.ts`
-  in `harbor-api`; `src/lib/stores/` and `src/lib/components/` in `harbor-web`
+- Changing shared code many places use: dependencies in `app/deps.py`, `app/auth/`, `app/core/`,
+  `app/settings.py` in `harbor-api`; `src/lib/stores/` and `src/lib/components/` in `harbor-web`
 - Changing an API response others already read (shape, field names, status
   codes)
 - Touching login and permissions, payments and refunds, the nightly
   jobs and outgoing email, and the card payment provider integration
 - Adding, removing or upgrading dependencies, or changing build config
 - Removing code that looks unused (it may be called by another branch, a
-  scheduled job, or by name through automatic registration)
+  scheduled job, or through a framework convention such as routing by file
+  name or plugin auto-loading)
 
 The warning comes **before** the change and looks like this:
 

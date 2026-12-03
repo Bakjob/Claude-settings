@@ -1,23 +1,24 @@
 # Running Harbor Bookings
 
-Two repositories next to this folder, both Node 22 with npm. Every command
+Two repositories next to this folder: `harbor-api` in Python 3.12 with
+`uv`, `harbor-web` in Node 22 with npm. Every command
 says which repository it runs in; run them from this folder.
 
 ## Setup
 
 ```
-cd ../harbor-api && npm ci
+cd ../harbor-api && uv sync
 cd ../harbor-web && npm ci
 ```
 
 Local `.env` in each repository, from its `.env.example`. Locally:
-`NODE_ENV=development`, `EMAIL_MODE=log`, `JOBS_ENABLED=false`, payment
+`APP_ENV=development`, `EMAIL_MODE=log`, `JOBS_ENABLED=false`, payment
 provider test keys only.
 
 ## Dev
 
 ```
-cd ../harbor-api && npm run dev     # http://127.0.0.1:4000
+cd ../harbor-api && uv run fastapi dev --port 4000   # http://127.0.0.1:4000
 cd ../harbor-web && npm run dev     # http://127.0.0.1:5173
 ```
 
@@ -30,14 +31,14 @@ its own ports.
 cd ../harbor-web && npm run build
 ```
 
-`harbor-api` runs TypeScript directly in production (`tsx`), no build step.
+`harbor-api` has no build step.
 
 ## Test
 
 ### harbor-api
 
 ```
-cd ../harbor-api && npm test        # Vitest, against a throwaway Postgres in Docker
+cd ../harbor-api && uv run pytest   # against a throwaway Postgres in Docker
 ```
 
 Run the tests for the area a change touches before building, and note what
@@ -55,7 +56,7 @@ No E2E tests yet; `visual-check` covers the pages a UI change touches.
 ## Lint and format
 
 ```
-cd ../harbor-api && npm run lint && npm run format
+cd ../harbor-api && uv run ruff check && uv run ruff format
 cd ../harbor-web && npm run lint && npm run format
 ```
 
@@ -72,11 +73,11 @@ and the environment is assembled by hand:
 
 - Ports: API 4100, web 5174. Open `http://127.0.0.1:5174`.
 - Database: `docker run --rm -p 55432:5432 -e POSTGRES_PASSWORD=demo postgres:16`,
-  then `cd ../harbor-api && npm run migrate && npm run seed:demo` with
+  then `cd ../harbor-api && uv run alembic upgrade head && uv run python -m app.seed_demo` with
   `DATABASE_URL` pointing at it.
 - Start with an explicit environment, never `.env`: `EMAIL_MODE=log`,
   `JOBS_ENABLED=false`, `PAYMENTS_MODE=fake`, `ANALYTICS=off`.
-- Test logins: in `harbor-api/seeds/demo.ts` (made-up owners and one
+- Test logins: in `harbor-api/app/seed_demo.py` (made-up owners and one
   harbor office user).
 - Health check: `http://127.0.0.1:4100/health`.
 

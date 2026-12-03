@@ -252,7 +252,8 @@ with full visibility: **warn and wait for a go-ahead** before any of these:
 - Touching [SENSITIVE_AREAS]
 - Adding, removing or upgrading dependencies, or changing build config
 - Removing code that looks unused (it may be called by another branch, a
-  scheduled job, or by name through automatic registration)
+  scheduled job, or through a framework convention such as routing by file
+  name or plugin auto-loading)
 
 The warning comes **before** the change and looks like this:
 
@@ -414,7 +415,7 @@ above, then delete this section:
 - `[REPO_ROWS]`, `[SETUP_REPO_COMMITS]` in "Repositories" (or delete the
   section when the setup lives in the project's own repository)
 - `[PEOPLE_ROWS]`, `[PERSONAL_SECTIONS]` in "Who you're working with" (or
-  delete the section for a solo project)
+  delete the section for a solo project or a team with one shared style)
 - `[WORKING_STYLE_BULLETS]` in "Working style" (the chosen options, or
   nothing)
 - `[SHARED_CODE]`, `[SENSITIVE_AREAS]`, `[INTEGRATION_BRANCH]`,

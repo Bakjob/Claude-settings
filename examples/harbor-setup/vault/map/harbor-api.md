@@ -4,16 +4,16 @@ checked_against: 3f9c2e1
 
 # harbor-api
 
-Node 22, Express, Postgres (Knex). The backend for bookings, berths,
+Python 3.12, FastAPI, Postgres (SQLAlchemy, Alembic). The backend for bookings, berths,
 payments, emails and nightly jobs.
 
 ## What it does
 
-- `src/routes/`: REST routes for guests (`/bookings`, `/berths`) and the
-  harbor office (`/admin/*`, behind `requireOffice`).
-- `src/payments/`: checkout sessions, the provider webhook, refunds.
-- `src/jobs/`: nightly reminders and releasing unpaid bookings.
-- `src/emails/`: confirmation and receipt emails.
+- `app/routers/`: REST routes for guests (`/bookings`, `/berths`) and the
+  harbor office (`/admin/*`, behind `require_office`).
+- `app/payments/`: checkout sessions, the provider webhook, refunds.
+- `app/jobs/`: nightly reminders and releasing unpaid bookings.
+- `app/emails/`: confirmation and receipt emails.
 
 ## Connects to
 

@@ -27,7 +27,7 @@ Seven plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-pl
 - **`bakjob-github`** (0.1.1, per project): `github-issues-workflow`.
 - **`bakjob-linear`** (0.1.0, per project): `linear-dev-workflow`, kept
   concrete ([decision 0003](../decisions/0003-linear-stays-concrete.md)).
-- **`bakjob-live`** (0.1.0, per project, when the project is live):
+- **`bakjob-live`** (0.1.1, per project, when the project is live):
   skills `impact`, `try-locally`; the "Careful: this system already works"
   section of the template.
 - **`bakjob-web`** (0.3.0, per project): skills `design-taste-frontend`
