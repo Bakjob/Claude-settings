@@ -27,7 +27,10 @@ live.
 2. **Ask what to change.** One `AskUserQuestion` call with two multi-select
    questions:
    - [Version control and commits · Issue tracking · Languages and style · Quality and tests]
-   - [Docs and vault · How Claude works (push back, permissions) · Deploy and release · Plugins and skills (add, remove, refresh)]
+   - [Docs and vault · How Claude works (push back, working style, permissions) · Deploy and release · Plugins and skills (add, remove, refresh)]
+   A new person joining the team is a change to round 2's People: add their
+   row and an empty personal subsection, and leave every other person's
+   subsection as it is.
    If the user already said what they want ("switch to Linear"), skip this
    and go to the matching rounds.
 

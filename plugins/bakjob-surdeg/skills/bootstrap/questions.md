@@ -34,6 +34,13 @@ Ask together, in one message:
 - **if Phase is "Existing code", Q Live:** Do real people or real data depend on it today?
   [Not yet · Yes: real users or real data · Yes, and money or records that must be right (payments, bookkeeping, health)]
 
+- **if Team is "Small team" or "Open source", Q People:** Do the people in it work differently enough to need their own sections?
+  [One shared working style · A section and branch prefix per person]
+  *With "per person", ask as a plain message for each person's name, their
+  `git config user.name`, what they work on, and their branch prefix
+  (default: first name in lowercase ASCII). The person running bootstrap
+  answers round 11's Working style for themselves.*
+
 *"Prototype / game jam" lowers the recommended process level in every later
 round (light vault, no tracker, straight to main allowed).*
 
@@ -139,6 +146,8 @@ Then, as a plain message, the identifiers the chosen tracker needs:
 
 - **Q Push back:** How hard should Claude question requests?
   [Grill me: question anything that tears up working systems · Flag clear problems · Build what I say]
+- **Q Working style (multiSelect):** Anything Claude should do in this project? Pick none, some or all.
+  [Explain new terms with an analogy first (I'm new to this domain) · Show the key code changes in chat after editing · Never give time estimates · Keep docs short (fragments, no filler)]
 - **Q Question format:** Bigger question rounds later on?
   [Question desk artifact (artifact-question-desk) · In the terminal]
 - **Q Permissions:** [Generous: build, test, lint, git (except push --force) without asking · Standard · Careful: ask for anything that writes]

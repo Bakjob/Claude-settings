@@ -26,8 +26,10 @@ bootstrapped.
   and `security-reviewer` diff against it), branch naming, who merges, what
   Claude may do without asking.
 - **How the user wants things explained** (optional, used by `explain`): a
-  line such as "new to the domain, use analogies" in the user's working
-  style.
+  line such as "new to the domain, use analogies" in the "Working style"
+  section, or in the person's own subsection of "Who you're working with".
+- **"Who you're working with"** (teams only): who is who by
+  `git config user.name`, and each person's branch prefix.
 
 ## `CLAUDE.md`: "Careful: this system already works" (`bakjob-live`)
 

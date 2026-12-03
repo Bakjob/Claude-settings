@@ -224,6 +224,18 @@ artifact still has open decisions, build that artifact with the
 
 ---
 
+## Working style
+
+- **Before asking a vendor, another team or a support desk a question**,
+  read their documentation for it in detail. Ask only what the docs don't
+  answer, and say what you already checked.
+- After changing code, show the most important parts as short snippets with
+  `path:line` and one line on what they do. Only the core (new logic,
+  changed conditions, new signals or exported values), not formatting or
+  tests that repeat the code.
+
+---
+
 ## Configurable options
 
 Anything that's genuinely a player-facing option (audio, controls,

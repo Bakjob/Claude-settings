@@ -82,7 +82,7 @@ What it asks about:
 | **Issues** | GitHub Issues, Linear, or none; full review loop or close on merge |
 | **Quality** | unit / E2E tests, formatter hook, CI, smoke test |
 | **Docs** | a project vault (decisions, progress log, status), or none |
-| **Working style** | how hard Claude should push back, permissions, deploy target |
+| **Working style** | how hard Claude should push back, habits like analogies for new terms or no time estimates, per-person sections in a team, permissions, deploy target |
 
 ## What you get
 

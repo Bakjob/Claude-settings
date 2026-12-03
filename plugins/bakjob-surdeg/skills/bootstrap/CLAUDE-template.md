@@ -20,6 +20,31 @@ most.
 
 ---
 
+## Who you're working with
+
+*(Only for a team where people work differently. Bootstrap deletes this
+section for a solo project or a team that shares one working style.)*
+
+Find out who you're working with **before you start**: run
+`git config user.name` and match it against the table. If it doesn't match,
+ask.
+
+| Person | `git config user.name` | Works on | Branch prefix |
+|---|---|---|---|
+[PEOPLE_ROWS]
+
+Use the person's branch prefix for new branches (`<prefix>/feature/<slug>`).
+
+### Personal working styles
+
+Each person writes their own subsection below. It applies only while working
+with that person, and wins over the shared rules in this file when they
+conflict. Never edit another person's subsection.
+
+[PERSONAL_SECTIONS]
+
+---
+
 ## Language rule
 
 **Everything in this project is written in [LANGUAGE].** Code, comments,
@@ -221,6 +246,12 @@ on [INTEGRATION_BRANCH] and just hasn't been released (`git log
 origin/[RELEASE_BRANCH]..origin/[INTEGRATION_BRANCH] -- <file>`). If it is,
 nothing should be built: say so, and name the risk until the release.
 
+**Small support requests** (one user needs help with a single record, a
+one-off fix by hand in the data) are solved directly: no issue, no plan, no
+feature branch, at most one line in the progress log. Bigger ones (a
+recurring problem, a code change, many users affected) go through the
+normal flow.
+
 Never run anything that writes to a shared or production database, sends
 email or messages to real people, or moves real money, without asking first.
 Use the `try-locally` skill to test with made-up data instead.
@@ -277,6 +308,15 @@ Use the `try-locally` skill to test with made-up data instead.
   personal data** also get the `security-reviewer` agent.
 - Never say something is tested unless it ran. Keep "tests green" and
   "checked by hand" apart.
+
+---
+
+## Working style
+
+- **Before asking a vendor, another team or a support desk a question**,
+  read their documentation for it in detail. Ask only what the docs don't
+  answer, and say what you already checked.
+[WORKING_STYLE_BULLETS]
 
 ---
 
@@ -344,6 +384,10 @@ above, then delete this section:
 - `[ISSUE_TRACKER]`, `[TRACKER_LOCATION]`, `[TRACKER_WORKFLOW_SKILL]`
   (`linear-dev-workflow`, `github-issues-workflow`, or the line dropped)
 - `[PR_TITLE_CONVENTION]` (or delete that bullet if the project has none)
+- `[PEOPLE_ROWS]`, `[PERSONAL_SECTIONS]` in "Who you're working with" (or
+  delete the section for a solo project)
+- `[WORKING_STYLE_BULLETS]` in "Working style" (the chosen options, or
+  nothing)
 - `[SHARED_CODE]`, `[SENSITIVE_AREAS]`, `[INTEGRATION_BRANCH]`,
   `[RELEASE_BRANCH]` in "Careful: this system already works" (or delete the
   section if nothing depends on the project yet)

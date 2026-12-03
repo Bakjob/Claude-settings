@@ -38,6 +38,32 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   areas answer in plain words. With an Integration branch, fill
   `[INTEGRATION_BRANCH]` and `[RELEASE_BRANCH]` (usually `main`); without
   one, delete the "Before fixing a bug" paragraph.
+- **Who you're working with:** only when People = "per person". One table
+  row per person; `[PERSONAL_SECTIONS]` becomes a `#### <Name>` subsection
+  per person: the bootstrapping person's from their Working style answers,
+  the others with one line "_<Name> fills this in: how they want Claude to
+  work._". Branch names in the Git workflow section get the prefix. Delete
+  the section otherwise, and put the bootstrapping person's Working style
+  answers in "Working style" instead.
+- **Working style:** one bullet per chosen option, in the user's docs
+  language:
+  - analogies: "Explain new terms briefly when they come up, with an
+    everyday analogy or a well-known idiom first, then the real explanation.
+    Use the `explain` skill." Also add "the user is new to the domain" to
+    the first paragraph's context.
+  - code changes: "After changing code, show the most important parts as
+    short snippets with `path:line` and one line on what they do. Only the
+    core (new logic, changed conditions, new routes or fields), not
+    formatting or tests that repeat the code."
+  - time estimates: "Never give time estimates (hours, days) for work, in
+    answers, issues or plans."
+  - short docs: "Docs you write are short: fragments over full sentences,
+    no filler, no repetition. Facts, file names, issue numbers and the
+    *why* stay."
+  Keep the vendor-docs bullet whatever was chosen.
+- **Careful: this system already works**, small support requests: keep the
+  paragraph only when the project has users who ask for support (a web app
+  or service); drop it for a game or a library.
 - **Clean code:** keep it for "The template's clean code standard"; for "Lighter", keep only
   the names, no-dead-code, comments-explain-why and write-down-what-was-hard
   bullets.

@@ -144,6 +144,18 @@ bad. Then ask for an explicit confirmation before proceeding.
 
 ---
 
+## Working style
+
+- **Before asking a vendor, another team or a support desk a question**,
+  read their documentation for it in detail. Ask only what the docs don't
+  answer, and say what you already checked.
+- Never give time estimates (hours, days) for work, in answers, todos or
+  plans.
+- Docs you write are short: fragments over full sentences, no filler, no
+  repetition. Facts, file names and the *why* stay.
+
+---
+
 ## Git workflow
 
 One person and Claude work in this repository, straight on `main`:

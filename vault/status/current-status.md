@@ -12,7 +12,7 @@ how to install and use it.
 
 Seven plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-plugins-read-project-files.md)):
 
-- **`bakjob-surdeg`** (0.7.0, installed per user): `bootstrap`, `feed`
+- **`bakjob-surdeg`** (0.9.0, installed per user): `bootstrap`, `feed`
   (change part of a setup later) and `doctor` (check a setup). Bootstrap has
   `SKILL.md` (flow), `questions.md` (13 interview rounds), `generate.md`
   (what each answer writes), `project-facts.md` (where the other plugins
@@ -47,7 +47,10 @@ for itself in `.claude/settings.json`.
 
 ## Just finished
 
-New plugin `bakjob-live` (#39). See
+Working style choices and per-person sections in bootstrap (#41). See
+[progress/2026-12-03-working-style.md](../progress/2026-12-03-working-style.md).
+
+Before that: New plugin `bakjob-live` (#39). See
 [progress/2026-12-03-live-plugin.md](../progress/2026-12-03-live-plugin.md).
 
 Before that: The git guard hook in `bakjob-core` (#37). See
