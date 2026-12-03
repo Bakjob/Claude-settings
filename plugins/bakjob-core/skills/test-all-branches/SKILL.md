@@ -9,6 +9,8 @@ The project's git workflow keeps changes on separate, small PRs (see the "Git wo
 
 **This branch is disposable and never pushed.** It exists purely so there is something to run/test from. The real merges into `main` still happen one PR at a time, on purpose, after whoever tested it says so.
 
+If `CLAUDE.md` has a "Repositories" section, the code lives in the repositories listed there, next to this folder, not in it: build `local-test-all` in each repository that has open PRs, with `git -C <path>`, on top of that repository's base branch.
+
 ## Steps
 
 1. **Protect whatever is currently checked out.** `git status --short`. If there are uncommitted changes on the current branch, stash them (`git stash push -u`) or say so and stop, per the global rule: never discard uncommitted work silently.

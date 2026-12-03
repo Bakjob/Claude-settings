@@ -191,6 +191,14 @@ artifact still has open decisions, build that artifact with the
 - **Comments explain WHY, never WHAT.** A comment justifying a non-obvious
   constraint, a workaround, or a subtle invariant is worth writing. A
   comment restating what the next line does is not.
+- **Write down what was hard to find out.** When something took long to
+  understand, behaves oddly, or rests on an answer from outside the code
+  (a vendor's support reply, undocumented behaviour, an error code that
+  means something else than it says, the reason the simpler solution is
+  wrong), put a short comment on the line where it matters, with the date
+  and the source. Nobody should have to repeat a long investigation a month
+  later. Something that spans several files goes in the docs instead. No
+  personal data or secrets in these notes.
 - **Consistent formatting**, matching whatever the surrounding file already
   does. Do not introduce a second style into a file that already has one.
 - **No half-finished implementations.** A feature either works end to end
@@ -200,6 +208,31 @@ artifact still has open decisions, build that artifact with the
 - Where this ever conflicts with a project-specific hard rules doc, the
   project-specific rules win, because they encode lessons that project
   already paid for.
+
+---
+
+## Review before reporting
+
+- **After a build step whose tests are green**, run the `reviewer` agent on
+  that step's diff before reporting it done or moving on. Fix what it finds
+  and say what was left unfixed and why.
+- **Before the user decides on a plan** that touches core logic, money or
+  stored data, let `reviewer` (or `architect`) read the plan. A plan can be
+  wrong in a way green tests never show.
+- Never say something is tested unless it ran. Keep "tests green" and
+  "checked by hand" apart.
+
+---
+
+## Working style
+
+- **Before asking a vendor, another team or a support desk a question**,
+  read their documentation for it in detail. Ask only what the docs don't
+  answer, and say what you already checked.
+- After changing code, show the most important parts as short snippets with
+  `path:line` and one line on what they do. Only the core (new logic,
+  changed conditions, new signals or exported values), not formatting or
+  tests that repeat the code.
 
 ---
 
@@ -238,6 +271,9 @@ One human and several Claude sessions work in this repository. The rules:
   fast earlier."
 - Commit messages follow the repo's existing tone: direct, states what
   changed and often why, no filler, no em dashes.
+- A hook enforces this (`.claude/git-guard.json`). Never try to get around
+  it; if it blocks something that should be allowed, say so and change the
+  file with the user.
 
 ---
 
@@ -248,7 +284,8 @@ re-deriving their logic:
 
 - **`bakjob-core`**: `git-checkpoint`, `vault-update` / `vault-scribe`,
   `new-decision`, `smoke-test` (once there is one), `artifact-question-desk`,
-  `architect` for hard plans, `test-runner`, `config-value-auditor` for
+  `architect` for hard plans, `reviewer` after each build step, `explain`
+  for terms, `test-runner`, `config-value-auditor` for
   `scripts/config.gd`.
 - **`bakjob-github`**: `github-issues-workflow`, the issue loop above.
 - **`bakjob-game`**: `engine-conventions` (read before touching scenes,

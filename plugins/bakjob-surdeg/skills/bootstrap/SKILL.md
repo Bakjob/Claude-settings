@@ -28,13 +28,16 @@ question and say so in the summary.
   https://github.com/Bakjob/Claude-settings` into a temp folder and delete it
   when done.
 - **Target** (`TARGET`): the project being set up. Default to the current
-  working directory (its git root if it has one). If the library itself was
+  working directory (its git root if it has one). With Layout "its own
+  repository" (round 2), `TARGET` is the setup folder next to the code
+  repositories, and the code repositories are only read, never written,
+  unless the summary lists a file there and the user approved it. If the library itself was
   pasted into the target, `LIB` is a subfolder of `TARGET`; never treat
   `LIB/vault/` as the project's vault, it is the library's own history.
 
 **How the pieces fit.** This plugin only bootstraps. The everyday skills and
 agents live in the other plugins of the library (`bakjob-core`,
-`bakjob-github`, `bakjob-linear`, `bakjob-web`, `bakjob-game`). They hold no
+`bakjob-github`, `bakjob-linear`, `bakjob-live`, `bakjob-web`, `bakjob-game`). They hold no
 project values; they read them from the project's files as
 [project-facts.md](project-facts.md) describes. So bootstrap does two
 things: writes those files from the interview, and puts the right skills and
@@ -47,7 +50,9 @@ Confirm `TARGET` with the user in round 1 before writing anything.
 ## Steps
 
 1. **Pre-flight.** Look at `TARGET`: is it empty, does it already have code,
-   a `CLAUDE.md`, a `.claude/` folder, a git repo, a remote? If code exists,
+   a `CLAUDE.md`, a `.claude/` folder, a git repo, a remote? Also list the
+   sibling folders in its parent that are git repositories: they suggest the
+   setup could live in its own repository (round 2, Layout). If code exists,
    read enough of it (manifest files, top-level layout) to detect the stack,
    so the stack questions become confirmations instead of open questions.
    If `CLAUDE.md` or `.claude/` already exist, ask whether to merge into
@@ -73,8 +78,8 @@ Confirm `TARGET` with the user in round 1 before writing anything.
 
 5. **Verify.** No `[BRACKETED_PLACEHOLDER]` may remain in any generated
    file (grep for `\[[A-Z][A-Z0-9_]+[^]]*\]`; skip the copied `bootstrap`
-   skill, whose templates keep theirs), `.claude/settings.json` must parse as
-   JSON, in copy mode must list no `bakjob` plugin, in plugin mode must list
+   skill, whose templates keep theirs), `.claude/settings.json` (and
+   `.claude/git-guard.json`, if written) must parse as JSON, in copy mode must list no `bakjob` plugin, in plugin mode must list
    the enabled plugins, and every fact [project-facts.md](project-facts.md)
    names for the accepted plugins must be present. In copy mode, every skill
    and agent of the accepted plugins must exist under `.claude/`. Fix

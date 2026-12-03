@@ -26,6 +26,14 @@ something is stale or missing that a skill will ask for later) or
    tracker section (or a todo variant) and a git workflow section; no
    `[BRACKETED_PLACEHOLDER]` left (grep `\[[A-Z][A-Z0-9_]+[^]]*\]`).
 
+   **With a "Repositories" section** (setup in its own repository): every
+   listed path exists and is a git repository, its base branch exists,
+   `permissions.additionalDirectories` in `.claude/settings.json` covers it,
+   the git guard has a `repos` entry for it, and the setup folder is a git
+   repository of its own. Each `DOCS/map/<repo>.md`: how many commits the
+   repository's base branch is past `checked_against` (Warning past ~50,
+   or when files the map names were renamed or deleted).
+
 2. **Skills and agents.** First find the install mode: the **Install mode**
    row of the answer sheet (`progress/*-bootstrap.md` or `DOCS/setup.md`),
    confirmed against `.claude/`.
@@ -72,7 +80,12 @@ something is stale or missing that a skill will ask for later) or
    progress entry records.
 
 6. **Git.** Uncommitted work sitting on `main` when the workflow says
-   branches; `.gitignore` covering the stack's generated folders, `.env*`,
+   branches; the git guard: `.claude/git-guard.json` exists and parses when
+   `bakjob-core` is on and the workflow says branches (Warning if not), its
+   branches and `blockPrMerge` match the "Git workflow" section, `node
+   --version` works (Warning: the guard silently stays off without Node),
+   and in copy mode `.claude/scripts/guard-git.js` exists and
+   `.claude/settings.json` registers it; `.gitignore` covering the stack's generated folders, `.env*`,
    and `.visual-check/` for web; Git LFS set up if the repo has large binary
    assets (`git lfs ls-files`, `.gitattributes`).
 

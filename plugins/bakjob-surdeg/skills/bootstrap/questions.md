@@ -24,6 +24,9 @@ Ask together, in one message:
 
 ## Round 2: Kind of project
 
+*Up to seven questions: ask Kind, Team, Phase and Layout in one call, then
+the follow-ups that apply (Setup commits, Live, People) in a second.*
+
 - **Q Kind:** What kind of project is it?
   [Website (content, marketing, portfolio) · Web app (login, data, backend) · Game · Other (CLI, library, tool)]
 - **Q Team:** Who works in it?
@@ -31,8 +34,35 @@ Ask together, in one message:
 - **Q Phase:** Where does it start from?
   [Brand new · Prototype / game jam (fast, little process) · Existing code]
 
+- **Q Layout:** Where should the Claude setup (`CLAUDE.md`, `.claude/`, the vault) live?
+  [In the project's own repository · In its own repository, next to the code repositories]
+  *Recommend "its own repository" when pre-flight finds sibling folders that
+  are git repositories, when the project spans several repositories, or when
+  the user mentions that others in the code repository don't use Claude, or
+  that it is a client's or a public repository and the notes should stay
+  private. Otherwise recommend the project's own repository.*
+- **if Layout is "its own repository", Q Setup commits:** How should Claude handle commits to the setup repository itself?
+  [Commit and push setup changes on its own, as they happen · Commit on its own, ask before pushing · Ask first]
+  *Then, as a plain message: confirm the folder name for the setup
+  (default `<project>-setup`, next to the code), and for each code
+  repository pre-flight found (or the user names): its folder, one line on
+  what it is, and its base branch.*
+- **if Phase is "Existing code", Q Live:** Do real people or real data depend on it today?
+  [Not yet · Yes: real users or real data · Yes, and money or records that must be right (payments, bookkeeping, health)]
+
+- **if Team is "Small team" or "Open source", Q People:** Do the people in it work differently enough to need their own sections?
+  [One shared working style · A section and branch prefix per person]
+  *With "per person", ask as a plain message for each person's name, their
+  `git config user.name`, what they work on, and their branch prefix
+  (default: first name in lowercase ASCII). The person running bootstrap
+  answers round 11's Working style for themselves.*
+
 *"Prototype / game jam" lowers the recommended process level in every later
 round (light vault, no tracker, straight to main allowed).*
+
+*"Live" (either yes) recommends `bakjob-live` in round 12 and adds the
+"Careful: this system already works" section to `CLAUDE.md`. The second
+yes also recommends "Grill me" in round 11 and the full tracker loop.*
 
 ## Round 3: Stack
 
@@ -70,6 +100,8 @@ English plus "Other".*
 
 - **Q Host:** [GitHub · GitLab · Local git only · No git yet]
 - **Q Branches:** [Feature branch + PR for everything but trivial fixes · Straight to main · Feature branch without PR (merge locally)]
+- **if branches and Live, Q Integration branch:** Do changes collect on a branch (e.g. `dev`) before they are released from `main`?
+  [No, PRs go straight to main · Yes (name it)]
 - **Q Merge:** Who merges? [Always me · Claude may merge when everything is green]
 - **Q Autonomy:** What may Claude do on its own once a change is verified?
   [Commit, push and open the PR without asking · Commit on its own, ask before pushing · Ask before every commit]
@@ -122,14 +154,17 @@ Then, as a plain message, the identifiers the chosen tracker needs:
 - **Q Vault:** [Full: decisions + progress + status · Light: status + decisions only · None]
 - **if vault, Q Folder:** [vault/ · docs/]
 - **if vault, Q Extra folders (multiSelect):**
-  [game-design/ · design/ (UI, brand) · content/ · architecture/]
-  *Pre-recommend game-design/ for Game, design/ for Website.*
+  [game-design/ · design/ (UI, brand) · content/ · architecture/ · map/ (one file per code repository)]
+  *Pre-recommend game-design/ for Game, design/ for Website, map/ when the
+  setup lives in its own repository next to more than one code repository.*
 - **if vault, Q Obsidian:** Open the vault in Obsidian? [Yes · No]
 
 ## Round 11: How Claude works
 
 - **Q Push back:** How hard should Claude question requests?
   [Grill me: question anything that tears up working systems · Flag clear problems · Build what I say]
+- **Q Working style (multiSelect):** Anything Claude should do in this project? Pick none, some or all.
+  [Explain new terms with an analogy first (I'm new to this domain) · Show the key code changes in chat after editing · Never give time estimates · Keep docs short (fragments, no filler)]
 - **Q Question format:** Bigger question rounds later on?
   [Question desk artifact (artifact-question-desk) · In the terminal]
 - **Q Permissions:** [Generous: build, test, lint, git (except push --force) without asking · Standard · Careful: ask for anything that writes]
@@ -138,8 +173,19 @@ Then, as a plain message, the identifiers the chosen tracker needs:
   game: [itch.io · Steam · Web (static hosting) · Not yet]
 - **if Website or public Web app, Q Quality bar:** [Lighthouse 90+ and WCAG 2.2 AA · Stricter (95+, AAA where practical) · Not yet]
 
+- **if Live, Q Sensitive areas (multiSelect):** What should Claude never touch without a warning first?
+  [Login and permissions · Payments and billing · Scheduled jobs and outgoing email or messages · Integrations with other systems]
+  *Pre-select what pre-flight found in the code (an auth folder, a payment
+  SDK, a cron setup).*
+
 If a deploy target was chosen, ask as a plain message for the domain and
 anything the host needs (FTP target folder, project name on the platform).
+
+If Live, confirm as a plain message which shared code counts as "used in
+many places" (pre-flight proposes it: middleware, auth, utils, config,
+global state, shared components), and how to start the app with a throwaway
+database for `try-locally` if the user knows (else it becomes an open
+question).
 
 ## Round 12: Plugins
 
@@ -150,10 +196,11 @@ table (plugin, what it brings, why it fits), and ask
 
 | Plugin | Brings | Recommend when |
 |---|---|---|
-| `bakjob-core` | `git-checkpoint`, `vault-update`, `new-decision`, `smoke-test`, `test-all-branches`, `artifact-question-desk`; agents `architect`, `test-runner`, `vault-scribe`, `smoke-test-runner`, `config-value-auditor` | almost always; skip only for a throwaway prototype with no git and no vault |
+| `bakjob-core` | `git-checkpoint`, `vault-update`, `new-decision`, `smoke-test`, `test-all-branches`, `artifact-question-desk`, `explain`; agents `architect`, `reviewer`, `security-reviewer`, `test-runner`, `vault-scribe`, `smoke-test-runner`, `config-value-auditor`; a git guard hook | almost always; skip only for a throwaway prototype with no git and no vault |
 | `bakjob-github` | `github-issues-workflow` | Tracker = GitHub Issues |
 | `bakjob-linear` | `linear-dev-workflow` | Tracker = Linear |
 | `bakjob-game` | `engine-conventions`, `playtest`, `game-release`, `game-accessibility`; agent `performance-auditor` | Game |
+| `bakjob-live` | `impact`, `try-locally` | Live is yes |
 | `bakjob-web` | `design-taste-frontend`, `redesign-skill`, `content-page-family`, `static-site-deploy`, `web-deploy`, `visual-check`; agent `seo-a11y-auditor` | Website or Web app |
 
 Only the accepted plugins go into the project, so a game project never gets

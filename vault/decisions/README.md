@@ -37,3 +37,4 @@ in the vault.
 | [0008](./0008-per-project-plugins-read-project-files.md) | Skills ship in per-project plugins and read project values from the project's files | Active |
 | [0009](./0009-bootstrap-copies-into-the-project.md) | Bootstrap copies skills and agents into the project by default; plugin install is the option | Superseded by 0010 |
 | [0010](./0010-plugin-install-is-the-default.md) | Bootstrap enables plugins by default; copying into the project is the option | Active |
+| [0011](./0011-setup-can-live-next-to-the-code.md) | The setup can live in its own repository next to the code | Active |

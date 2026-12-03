@@ -27,7 +27,10 @@ live.
 2. **Ask what to change.** One `AskUserQuestion` call with two multi-select
    questions:
    - [Version control and commits · Issue tracking · Languages and style · Quality and tests]
-   - [Docs and vault · How Claude works (push back, permissions) · Deploy and release · Plugins and skills (add, remove, refresh)]
+   - [Docs and vault · How Claude works (push back, working style, permissions) · Deploy and release · Plugins and skills (add, remove, refresh)]
+   A new person joining the team is a change to round 2's People: add their
+   row and an empty personal subsection, and leave every other person's
+   subsection as it is.
    If the user already said what they want ("switch to Linear"), skip this
    and go to the matching rounds.
 
@@ -48,8 +51,9 @@ live.
    - **Copy:** needs the library as `LIB` (resolve it as bootstrap's
      [SKILL.md](../bootstrap/SKILL.md) says: the marketplace clone, else a
      shallow clone into a temp folder, asked first and deleted after).
-     *Add* a plugin: copy its `skills/*/` and `agents/*.md` into
-     `.claude/` as in generate.md step 4. *Remove* one: delete only the
+     *Add* a plugin: copy its `skills/*/`, `agents/*.md` and `scripts/`
+     into `.claude/` as in generate.md step 4 (and register the git guard
+     hook as in step 6). *Remove* one: delete only the
      skills and agents of that plugin, and show any that were edited by hand
      first. *Refresh*: `diff -r` each copied skill and agent against `LIB`,
      show which files differ, and overwrite only what the user accepts; a
@@ -73,6 +77,13 @@ live.
      them with a link back; the old tracker stays read-only.
    - Straight to main → branches and PRs: if there's uncommitted work on
      `main`, move it to a branch first.
+   - Setup in the project's repository → its own repository: create the
+     setup folder next to the code, move `CLAUDE.md`, `.claude/` and the
+     vault there (show the list first), add the "Repositories" section,
+     `additionalDirectories` and the git guard's `repos` entries, and
+     remove the moved files from the code repository in a commit there, on a
+     branch, through its normal flow. The code repository's history keeps the
+     old files. The reverse move works the same way.
    - Vault None → Light/Full: create it from `vault-template/` and seed
      `current-status.md` from the git history.
 

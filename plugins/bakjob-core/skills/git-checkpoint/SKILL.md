@@ -7,6 +7,8 @@ description: Check whether now is a reasonable point to commit, whether work is 
 
 The project's git workflow lives in the "Git workflow" section of its `CLAUDE.md`. The usual shape: commit often at reasonable points, work on a branch, open a PR against `main` when a chunk of work is done or it's simply a good moment. This skill is the concrete check for "is now that moment." Where `CLAUDE.md` says something different (straight to main, Claude commits without asking), follow `CLAUDE.md`.
 
+If `CLAUDE.md` has a "Repositories" section, the code lives in the repositories listed there, next to this folder, not in it: run every step below per repository with `git -C <path>`, using that repository's base branch, and leave the folder Claude runs in (the setup's own repository) to the workflow its section describes.
+
 ## Steps
 
 1. **Check the current branch.** `git branch --show-current`. If it's `main` and there are non-trivial uncommitted changes or the session has been making a series of edits, say so explicitly: work in progress belongs on a branch, not directly on `main`. Suggest a branch name (`feature/<slug>`, `fix/<slug>`, `chore/<slug>`) based on what's actually being done.

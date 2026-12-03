@@ -17,5 +17,5 @@ generated from; later `*-feed.md` entries record changes.
 | 9 | Tests / Framework / Formatter / CI / Smoke | Unit only · GUT · Yes (gdformat) · GitHub Actions · Not yet |
 | 9 | Performance / Accessibility / Config file | 60 FPS on a mid-range PC · Basic · Yes, `scripts/config.gd` |
 | 10 | Vault / Folder / Extra / Obsidian | Full · vault/ · game-design/ · Yes |
-| 11 | Push back / Questions / Permissions / Deploy | Grill me · Question desk artifact · Generous · itch.io (`example/ember-hollow`) |
+| 11 | Push back / Working style / Questions / Permissions / Deploy | Grill me · Show key code changes · Question desk artifact · Generous · itch.io (`example/ember-hollow`) |
 | 12 | Plugins | `bakjob-core`, `bakjob-github`, `bakjob-game` |

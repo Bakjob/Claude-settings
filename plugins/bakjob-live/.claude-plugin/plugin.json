@@ -1,0 +1,10 @@
+{
+  "name": "bakjob-live",
+  "version": "0.1.1",
+  "description": "For projects that real people or real data already depend on: impact analysis before changing shared code, APIs or data models, and trying changes locally in a throwaway environment that never touches real data, keys, email or payments.",
+  "author": {
+    "name": "Bakjob"
+  },
+  "repository": "https://github.com/Bakjob/Claude-settings",
+  "license": "MIT"
+}

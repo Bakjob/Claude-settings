@@ -20,6 +20,58 @@ most.
 
 ---
 
+## Repositories
+
+*(Only when the setup lives in its own repository next to the code.
+Bootstrap deletes this section otherwise.)*
+
+This folder holds only the Claude setup: this file, `.claude/` and
+[DOCS_DIR]. It is a git repository of its own. The code lives in the
+repositories next to it:
+
+| Repository | Path | What it is | Base branch |
+|---|---|---|---|
+[REPO_ROWS]
+
+- **Start Claude in this folder.** Started inside a code repository, Claude
+  loads neither this file, nor the skills, nor the git guard.
+- Run git and project commands in the repository they belong to:
+  `git -C ../<repo> ...`, or a `cd` in the same command. `running.md` names
+  the repository for each command.
+- Before working in a repository, read its file in `[DOCS_DIR]/map/` if
+  there is one: what it does, how it connects to the others, what breaks if
+  it changes. When the map disagrees with the code, fix the map in the same
+  answer and update its `checked_against` commit.
+- The code repositories follow the Git workflow below. This setup
+  repository: [SETUP_REPO_COMMITS]
+
+---
+
+## Who you're working with
+
+*(Only for a team where people work differently. Bootstrap deletes this
+section for a solo project or a team that shares one working style.)*
+
+Find out who you're working with **before you start**: run
+`git config user.name` and match it against the table. If it doesn't match,
+ask.
+
+| Person | `git config user.name` | Works on | Branch prefix |
+|---|---|---|---|
+[PEOPLE_ROWS]
+
+Use the person's branch prefix for new branches (`<prefix>/feature/<slug>`).
+
+### Personal working styles
+
+Each person writes their own subsection below. It applies only while working
+with that person, and wins over the shared rules in this file when they
+conflict. Never edit another person's subsection.
+
+[PERSONAL_SECTIONS]
+
+---
+
 ## Language rule
 
 **Everything in this project is written in [LANGUAGE].** Code, comments,
@@ -179,6 +231,61 @@ artifact still has open decisions, build that artifact with the
 
 ---
 
+## Careful: this system already works
+
+*(Only for projects with `bakjob-live`. Bootstrap deletes this section
+otherwise, and drops the "Before fixing a bug" paragraph when there is no
+integration branch.)*
+
+Real people or real data depend on this project today. Not breaking anything
+weighs more than making it neat. Structural changes are allowed, but only
+with full visibility: **warn and wait for a go-ahead** before any of these:
+
+- Renaming, moving or removing existing files, functions, exports, routes or
+  data model fields
+- Changing existing code beyond what the task needs, or in more files than
+  it reasonably needs
+- Changing data models, schemas or indexes (data already stored is affected)
+- Changing shared code many places use: [SHARED_CODE]
+- Changing an API response others already read (shape, field names, status
+  codes)
+- Touching [SENSITIVE_AREAS]
+- Adding, removing or upgrading dependencies, or changing build config
+- Removing code that looks unused (it may be called by another branch, a
+  scheduled job, or through a framework convention such as routing by file
+  name or plugin auto-loading)
+
+The warning comes **before** the change and looks like this:
+
+> ⚠️ **Structural change**
+> **What:** what changes, and in which files
+> **Why:** why the task needs it
+> **Could affect:** what uses it today (find out with the `impact` skill, don't guess)
+> **Risk:** low / medium / high, and why
+> **How we verify:** tests, manual checks
+> **How we roll back:** how the change is undone
+> **Alternative:** a smaller change, if there is one
+
+Split big changes into small steps that can be reviewed and rolled back one
+at a time. One warning too many beats one too few.
+
+**Before fixing a bug seen in production**, check whether the fix is already
+on [INTEGRATION_BRANCH] and just hasn't been released (`git log
+origin/[RELEASE_BRANCH]..origin/[INTEGRATION_BRANCH] -- <file>`). If it is,
+nothing should be built: say so, and name the risk until the release.
+
+**Small support requests** (one user needs help with a single record, a
+one-off fix by hand in the data) are solved directly: no issue, no plan, no
+feature branch, at most one line in the progress log. Bigger ones (a
+recurring problem, a code change, many users affected) go through the
+normal flow.
+
+Never run anything that writes to a shared or production database, sends
+email or messages to real people, or moves real money, without asking first.
+Use the `try-locally` skill to test with made-up data instead.
+
+---
+
 ## Clean code standard
 
 - **Names say what a thing is.** A variable, function, or class name should
@@ -197,6 +304,14 @@ artifact still has open decisions, build that artifact with the
 - **Comments explain WHY, never WHAT.** A comment justifying a non-obvious
   constraint, a workaround, or a subtle invariant is worth writing. A
   comment restating what the next line does is not.
+- **Write down what was hard to find out.** When something took long to
+  understand, behaves oddly, or rests on an answer from outside the code
+  (a vendor's support reply, undocumented behaviour, an error code that
+  means something else than it says, the reason the simpler solution is
+  wrong), put a short comment on the line where it matters, with the date
+  and the source. Nobody should have to repeat a long investigation a month
+  later. Something that spans several files goes in the docs instead. No
+  personal data or secrets in these notes.
 - **Consistent formatting**, matching whatever the surrounding file already
   does. Do not introduce a second style into a file that already has one.
 - **No half-finished implementations.** A feature either works end to end
@@ -206,6 +321,30 @@ artifact still has open decisions, build that artifact with the
 - Where this ever conflicts with a project-specific hard rules doc, the
   project-specific rules win, because they encode lessons that project
   already paid for.
+
+---
+
+## Review before reporting
+
+- **After a build step whose tests are green**, run the `reviewer` agent on
+  that step's diff before reporting it done or moving on. Fix what it finds
+  and say what was left unfixed and why.
+- **Before the user decides on a plan** that touches core logic, money or
+  stored data, let `reviewer` (or `architect`) read the plan. A plan can be
+  wrong in a way green tests never show.
+- **Changes that touch login, tokens, permissions, webhooks, uploads or
+  personal data** also get the `security-reviewer` agent.
+- Never say something is tested unless it ran. Keep "tests green" and
+  "checked by hand" apart.
+
+---
+
+## Working style
+
+- **Before asking a vendor, another team or a support desk a question**,
+  read their documentation for it in detail. Ask only what the docs don't
+  answer, and say what you already checked.
+[WORKING_STYLE_BULLETS]
 
 ---
 
@@ -273,6 +412,15 @@ above, then delete this section:
 - `[ISSUE_TRACKER]`, `[TRACKER_LOCATION]`, `[TRACKER_WORKFLOW_SKILL]`
   (`linear-dev-workflow`, `github-issues-workflow`, or the line dropped)
 - `[PR_TITLE_CONVENTION]` (or delete that bullet if the project has none)
+- `[REPO_ROWS]`, `[SETUP_REPO_COMMITS]` in "Repositories" (or delete the
+  section when the setup lives in the project's own repository)
+- `[PEOPLE_ROWS]`, `[PERSONAL_SECTIONS]` in "Who you're working with" (or
+  delete the section for a solo project or a team with one shared style)
+- `[WORKING_STYLE_BULLETS]` in "Working style" (the chosen options, or
+  nothing)
+- `[SHARED_CODE]`, `[SENSITIVE_AREAS]`, `[INTEGRATION_BRANCH]`,
+  `[RELEASE_BRANCH]` in "Careful: this system already works" (or delete the
+  section if nothing depends on the project yet)
 - The "Configurable options" and "Skills and agents" sections, once the
   project actually has those things.
 

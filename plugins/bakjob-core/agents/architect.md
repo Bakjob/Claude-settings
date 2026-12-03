@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Use for planning the hardest problems in the project before any code is written — a major architectural split, a big refactor that touches several subsystems at once, a migration, or any change that crosses multiple parts of the codebase at once. Produces a written plan, not code. Read-only: it cannot edit files, run the project, or make changes, so it is safe to consult mid-task without risking the working tree. Do NOT use for small, single-file changes or anything with an obvious approach — that is wasted overhead.
+description: Use for planning the hardest problems in the project before any code is written — a major architectural split, a big refactor that touches several subsystems at once, a migration, or any change that crosses multiple parts of the codebase at once. Produces a written plan, not code. Read-only, so it cannot edit files, run the project, or make changes, so it is safe to consult mid-task without risking the working tree. Do NOT use for small, single-file changes or anything with an obvious approach — that is wasted overhead.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
