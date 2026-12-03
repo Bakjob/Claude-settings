@@ -32,8 +32,45 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   it with one line: flag a conflict with a decision or hard rule once, then
   build what was asked. Drop the `artifact-question-desk` sentence if the
   user chose terminal questions.
+- **Careful: this system already works:** keep it only when Live is yes
+  (`bakjob-live` enabled); otherwise delete the section. `[SHARED_CODE]`
+  is the confirmed list of shared code, `[SENSITIVE_AREAS]` the Sensitive
+  areas answer in plain words. With an Integration branch, fill
+  `[INTEGRATION_BRANCH]` and `[RELEASE_BRANCH]` (usually `main`); without
+  one, delete the "Before fixing a bug" paragraph.
+- **Who you're working with:** only when People = "per person". One table
+  row per person; `[PERSONAL_SECTIONS]` becomes a `#### <Name>` subsection
+  per person: the bootstrapping person's from their Working style answers,
+  the others with one line "_<Name> fills this in: how they want Claude to
+  work._". Branch names in the Git workflow section get the prefix. Delete
+  the section otherwise, and put the bootstrapping person's Working style
+  answers in "Working style" instead.
+- **Working style:** one bullet per chosen option, in the user's docs
+  language:
+  - analogies: "Explain new terms briefly when they come up, with an
+    everyday analogy or a well-known idiom first, then the real explanation.
+    Use the `explain` skill." Also add "the user is new to the domain" to
+    the first paragraph's context.
+  - code changes: "After changing code, show the most important parts as
+    short snippets with `path:line` and one line on what they do. Only the
+    core (new logic, changed conditions, new routes or fields), not
+    formatting or tests that repeat the code."
+  - time estimates: "Never give time estimates (hours, days) for work, in
+    answers, issues or plans."
+  - short docs: "Docs you write are short: fragments over full sentences,
+    no filler, no repetition. Facts, file names, issue numbers and the
+    *why* stay."
+  Keep the vendor-docs bullet whatever was chosen.
+- **Careful: this system already works**, small support requests: keep the
+  paragraph only when the project has users who ask for support (a web app
+  or service); drop it for a game or a library.
 - **Clean code:** keep it for "The template's clean code standard"; for "Lighter", keep only
-  the names, no-dead-code and comments-explain-why bullets.
+  the names, no-dead-code, comments-explain-why and write-down-what-was-hard
+  bullets.
+- **Review before reporting:** keep it when `bakjob-core` is enabled. Drop
+  the security bullet for a project with no login, users or personal data
+  (a static site, a single-player game); add it back with `feed` when that
+  changes. Without `bakjob-core`, keep only the last bullet.
 - **Git workflow:** rewrite the bullets to match the answers, not the
   template's defaults: branch strategy, who merges, what Claude may do
   without asking, commit style, PR title convention. If there is no git,
@@ -85,6 +122,9 @@ describes.
   ("No smoke test yet") rather than being left out. `## Deploy` gets the
   platform, domain and production branch from round 11, and a
   `.env.example` is created if the stack uses environment variables.
+  If `bakjob-live` is enabled, add `## Isolated test environment` in the
+  shape [project-facts.md](project-facts.md) describes, filled from what the
+  user said; whatever isn't known yet goes to open questions.
 - `DOCS/quality-targets.md`, if `bakjob-web` is enabled and a quality bar
   was chosen: the thresholds, WCAG level, meta title convention and JSON-LD
   schemas per page type.
@@ -138,6 +178,9 @@ For each plugin the user accepted in round 12, copy from
 - every `skills/<name>/` folder, whole (including `references/` and any
   `.html`), to `TARGET/.claude/skills/<name>/`
 - every `agents/*.md` to `TARGET/.claude/agents/`
+- every file in `scripts/` to `TARGET/.claude/scripts/` (`bakjob-core`'s git
+  guard); its hook is registered in step 6, since a copied `hooks/hooks.json`
+  is never loaded
 
 Also copy the three skills of `bakjob-surdeg` (`bootstrap`, `feed`,
 `doctor`) to `TARGET/.claude/skills/`, folder names unchanged (`feed` and
@@ -237,6 +280,59 @@ If Formatter = Yes, add a hook that formats each file Claude edits (needs
 
 Swap the formatter for the stack: `gdformat` (Godot, gdtoolkit), `dotnet
 format` (Unity/C#), `cargo fmt` (Rust).
+
+### Git guard
+
+Only when `bakjob-core` is enabled and Branches is not "Straight to main".
+Write `TARGET/.claude/git-guard.json`:
+
+```json
+{
+  "protectedBranches": ["main"],
+  "protectedPrefixes": [],
+  "blockPrMerge": true
+}
+```
+
+- `protectedBranches`: `main` plus the Integration branch if there is one,
+  and any other long-lived branch the git workflow names (a `staging`
+  branch, release branches as a `protectedPrefixes` entry such as
+  `release/`).
+- `blockPrMerge`: `true` when Merge = "Always me", otherwise `false`.
+- `repos` (optional): per-repository overrides keyed by the repository's
+  folder name, e.g. `{ "api": { "protectedBranches": ["main", "dev"] } }`.
+  Needed only when Claude works in several repositories from one folder.
+
+`bakjob-core` ships the hook; in plugin mode nothing else is needed. In copy
+mode, add it to `TARGET/.claude/settings.json` yourself:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v node >/dev/null 2>&1; then node \"$CLAUDE_PROJECT_DIR/.claude/scripts/guard-git.js\"; fi",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The guard needs Node. Run `node --version`; if it fails, still write the
+file, and tell the user the guard stays inactive until Node is installed
+(the hook skips itself rather than erroring on every command).
+
+In `CLAUDE.md`'s "Git workflow" section, add: "A hook enforces this
+(`.claude/git-guard.json`). Never try to get around it; if it blocks
+something that should be allowed, say so and change the file with the
+user."
 
 ## 7. Git files
 

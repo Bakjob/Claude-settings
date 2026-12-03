@@ -14,7 +14,7 @@ before any code is written. The answers are in each project's
 | Git | feature branches + PRs; Claude opens PRs, you merge | straight to `main`; Claude commits, asks before pushing |
 | Vault | full, in `vault/`, with `game-design/` | light, in `docs/`, answers in `setup.md` |
 | Plugins | `bakjob-core`, `bakjob-github`, `bakjob-game` | `bakjob-core`, `bakjob-web` |
-| Extras | Git LFS, CI with GUT, gdformat hook | Prettier hook, Netlify deploy notes |
+| Extras | Git LFS, CI with GUT, gdformat hook, git guard | Prettier hook, Netlify deploy notes |
 
 Things worth comparing:
 
@@ -23,6 +23,8 @@ Things worth comparing:
   shortened).
 - **`.claude/settings.json`**: which plugins are on, the permissions for
   "Generous" vs "Standard", the formatter hook per stack.
+- **`.claude/git-guard.json`**: only in the game, which works through PRs;
+  the site works straight on `main`, so nothing is protected there.
 - **`running.md`, `hard-rules.md`, `quality-targets.md`**: the facts the
   plugins read instead of carrying placeholders.
 

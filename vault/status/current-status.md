@@ -1,6 +1,6 @@
 # Current status
 
-Last updated: 2026-10-07
+Last updated: 2026-12-03
 
 ## What this repo is
 
@@ -10,21 +10,26 @@ how to install and use it.
 
 ## What's in it
 
-Six plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-plugins-read-project-files.md)):
+Seven plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-plugins-read-project-files.md)):
 
-- **`bakjob-surdeg`** (0.6.0, installed per user): `bootstrap`, `feed`
+- **`bakjob-surdeg`** (0.9.0, installed per user): `bootstrap`, `feed`
   (change part of a setup later) and `doctor` (check a setup). Bootstrap has
   `SKILL.md` (flow), `questions.md` (13 interview rounds), `generate.md`
   (what each answer writes), `project-facts.md` (where the other plugins
   look things up), and its own templates `CLAUDE-template.md` and
   `vault-template/`.
-- **`bakjob-core`** (0.1.0, per project): skills `git-checkpoint`,
+- **`bakjob-core`** (0.3.0, per project): skills `git-checkpoint`,
   `vault-update`, `new-decision`, `smoke-test`, `test-all-branches`,
-  `artifact-question-desk`; agents `architect`, `test-runner`, `vault-scribe`,
-  `smoke-test-runner`, `config-value-auditor`.
+  `artifact-question-desk`, `explain`; agents `architect`, `reviewer`,
+  `security-reviewer`, `test-runner`, `vault-scribe`,
+  `smoke-test-runner`, `config-value-auditor`; hook: the git guard
+  (`scripts/guard-git.js`, tests in `tests/`).
 - **`bakjob-github`** (0.1.0, per project): `github-issues-workflow`.
 - **`bakjob-linear`** (0.1.0, per project): `linear-dev-workflow`, kept
   concrete ([decision 0003](../decisions/0003-linear-stays-concrete.md)).
+- **`bakjob-live`** (0.1.0, per project, when the project is live):
+  skills `impact`, `try-locally`; the "Careful: this system already works"
+  section of the template.
 - **`bakjob-web`** (0.3.0, per project): skills `design-taste-frontend`
   (short `SKILL.md` + `references/`), `redesign-skill`,
   `content-page-family`, `static-site-deploy`, `web-deploy`, `visual-check`;
@@ -42,7 +47,20 @@ for itself in `.claude/settings.json`.
 
 ## Just finished
 
-Plugin install is the default again; copying skills and agents into the
+Working style choices and per-person sections in bootstrap (#41). See
+[progress/2026-12-03-working-style.md](../progress/2026-12-03-working-style.md).
+
+Before that: New plugin `bakjob-live` (#39). See
+[progress/2026-12-03-live-plugin.md](../progress/2026-12-03-live-plugin.md).
+
+Before that: The git guard hook in `bakjob-core` (#37). See
+[progress/2026-12-03-git-guard.md](../progress/2026-12-03-git-guard.md).
+
+Before that: `reviewer`, `security-reviewer` and `explain` in `bakjob-core`, plus the
+"Review before reporting" section in the template (#35). See
+[progress/2026-12-03-review-agents.md](../progress/2026-12-03-review-agents.md).
+
+Before that: plugin install is the default again; copying skills and agents into the
 project is the round 12 option (#32,
 [decision 0010](../decisions/0010-plugin-install-is-the-default.md), which
 supersedes 0009). See

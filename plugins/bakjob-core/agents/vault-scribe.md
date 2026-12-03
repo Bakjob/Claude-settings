@@ -1,6 +1,6 @@
 ---
 name: vault-scribe
-description: Updates the project's vault (the docs folder CLAUDE.md names, usually `vault/`) after a chunk of real work is done — a pass, a bugfix, a design decision, a direction change. Reads what actually changed (git diff/log, the conversation's own summary of what was decided) and writes or edits the right vault files: a new dated entry in vault/progress/, an updated vault/status/current-status.md, a new numbered file in vault/decisions/ if something was actually settled, and a diff to whichever design/system doc the change touches. Use this proactively at the end of a significant work session, not for trivial one-line changes.
+description: Updates the project's vault (the docs folder CLAUDE.md names, usually `vault/`) after a chunk of real work is done — a pass, a bugfix, a design decision, a direction change. Reads what actually changed (git diff/log, the conversation's own summary of what was decided) and writes or edits the right vault files (a new dated entry in vault/progress/, an updated vault/status/current-status.md, a new numbered file in vault/decisions/ if something was actually settled, and a diff to whichever design/system doc the change touches). Use this proactively at the end of a significant work session, not for trivial one-line changes.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---

@@ -14,7 +14,7 @@
     },
     {
       "name": "bakjob-core",
-      "description": "Everyday workflow for a bootstrapped project: git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a config-value auditor and the question desk artifact.",
+      "description": "Everyday workflow for a bootstrapped project: git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a reviewer and a security reviewer, explanations of domain terms, a config-value auditor, the question desk artifact, and a git guard hook that protects the branches you name.",
       "source": "./plugins/bakjob-core",
       "category": "productivity"
     },
@@ -28,6 +28,12 @@
       "name": "bakjob-linear",
       "description": "Linear workflow with real Linear MCP calls: pull issue context, claim, move through In Progress / In Review / Done.",
       "source": "./plugins/bakjob-linear",
+      "category": "productivity"
+    },
+    {
+      "name": "bakjob-live",
+      "description": "For projects that real people or real data already depend on: impact analysis before changing shared code, APIs or data models, and trying changes locally in a throwaway environment that never touches real data, keys, email or payments.",
+      "source": "./plugins/bakjob-live",
       "category": "productivity"
     },
     {

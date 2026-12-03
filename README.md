@@ -82,7 +82,7 @@ What it asks about:
 | **Issues** | GitHub Issues, Linear, or none; full review loop or close on merge |
 | **Quality** | unit / E2E tests, formatter hook, CI, smoke test |
 | **Docs** | a project vault (decisions, progress log, status), or none |
-| **Working style** | how hard Claude should push back, permissions, deploy target |
+| **Working style** | how hard Claude should push back, habits like analogies for new terms or no time estimates, per-person sections in a team, permissions, deploy target |
 
 ## What you get
 
@@ -108,16 +108,17 @@ that it merged.
 
 ## The plugins
 
-The `bakjob` marketplace has one plugin you install for yourself and five
+The `bakjob` marketplace has one plugin you install for yourself and six
 that bootstrap turns on per project, so a game never loads web tools and a
 website never loads game tools:
 
 | Plugin | Installed | What it brings |
 |---|---|---|
 | `bakjob-surdeg` | once, by you | `bootstrap`, `feed`, `doctor` |
-| `bakjob-core` | per project | git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a config-value auditor, the question desk artifact |
+| `bakjob-core` | per project | git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a reviewer and a security reviewer for diffs and plans, explanations of domain terms, a config-value auditor, the question desk artifact, a git guard hook (blocks commits and pushes to the branches you protect, and PR merges when you merge) |
 | `bakjob-github` | per project, GitHub Issues | the issue → PR → review loop with `gh` |
 | `bakjob-linear` | per project, Linear | the same loop through Linear MCP |
+| `bakjob-live` | per project, when real people or data depend on it | impact analysis ("what breaks if I change X?"), trying changes locally against a throwaway database with side effects off, and a `CLAUDE.md` section that makes Claude warn before structural changes |
 | `bakjob-game` | per project, games | engine rules for Godot / Unity / Phaser / Bevy, a performance auditor against your frame budget, playtests that split provable checks from feel, an accessibility checklist, releases to itch.io and Steam |
 | `bakjob-web` | per project, web | SEO/accessibility/performance audits, before/after screenshots of UI changes, frontend design, redesign audits, families of similar pages, deploys to Vercel / Netlify / Cloudflare Pages / containers / FTP |
 

@@ -16,6 +16,6 @@ the setup was generated from; `feed` updates this file when they change.
 | 8 | Tracker | No tracker (todo list in the vault) |
 | 9 | Tests / Formatter / CI / Smoke | Build + lint + typecheck only · Yes (prettier) · No CI yet · Not yet |
 | 10 | Vault / Folder / Extra / Obsidian | Light · docs/ · design/ · No |
-| 11 | Push back / Questions / Permissions / Deploy | Flag clear problems · In the terminal · Standard · Netlify (kvarngatansbageri.se) |
+| 11 | Push back / Working style / Questions / Permissions / Deploy | Flag clear problems · No time estimates, short docs · In the terminal · Standard · Netlify (kvarngatansbageri.se) |
 | 11 | Quality bar | Lighthouse 90+ and WCAG 2.2 AA |
 | 12 | Plugins | `bakjob-core`, `bakjob-web` |
