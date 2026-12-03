@@ -1,7 +1,7 @@
 # Project facts: where the bakjob skills look things up
 
 The skills and agents in `bakjob-core`, `bakjob-github`, `bakjob-linear`,
-`bakjob-web` and `bakjob-game` are the same in every project that has them
+`bakjob-live`, `bakjob-web` and `bakjob-game` are the same in every project that has them
 (copied in or installed), so they hold no project-specific values. They read them from the project's own files, in the
 places listed here. Bootstrap writes these files; [generate.md](generate.md)
 must produce everything below that applies to the project.
@@ -28,6 +28,12 @@ bootstrapped.
 - **How the user wants things explained** (optional, used by `explain`): a
   line such as "new to the domain, use analogies" in the user's working
   style.
+
+## `CLAUDE.md`: "Careful: this system already works" (`bakjob-live`)
+
+The shared code that needs a warning, the sensitive areas, and the
+integration and release branches. `impact` fills the warning's "Could
+affect" line.
 
 ## `.claude/git-guard.json` (optional)
 
@@ -68,6 +74,11 @@ One section per command group, each with the exact command:
 - `## Smoke test`: command, run-length options or flags, any prep step
   needed first, and one line per check: its name, its pass criterion, and
   the file or subsystem it points at when it fails
+- `## Isolated test environment` (`bakjob-live`, used by `try-locally`):
+  the commands that start the app against a throwaway database, the ports,
+  the health check to wait for, where the made-up test data lives and how
+  it's loaded, the test logins, and which side effects are switched off
+  (email, payments, scheduled jobs, tracking). Never a real key or password.
 - `## Deploy`: for games, the release targets instead: itch.io `user/game`
   and channels, Steam app and depot IDs and where the SteamPipe scripts live,
   export presets per platform, version scheme (used by `game-release`). For

@@ -32,6 +32,12 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   it with one line: flag a conflict with a decision or hard rule once, then
   build what was asked. Drop the `artifact-question-desk` sentence if the
   user chose terminal questions.
+- **Careful: this system already works:** keep it only when Live is yes
+  (`bakjob-live` enabled); otherwise delete the section. `[SHARED_CODE]`
+  is the confirmed list of shared code, `[SENSITIVE_AREAS]` the Sensitive
+  areas answer in plain words. With an Integration branch, fill
+  `[INTEGRATION_BRANCH]` and `[RELEASE_BRANCH]` (usually `main`); without
+  one, delete the "Before fixing a bug" paragraph.
 - **Clean code:** keep it for "The template's clean code standard"; for "Lighter", keep only
   the names, no-dead-code, comments-explain-why and write-down-what-was-hard
   bullets.
@@ -90,6 +96,9 @@ describes.
   ("No smoke test yet") rather than being left out. `## Deploy` gets the
   platform, domain and production branch from round 11, and a
   `.env.example` is created if the stack uses environment variables.
+  If `bakjob-live` is enabled, add `## Isolated test environment` in the
+  shape [project-facts.md](project-facts.md) describes, filled from what the
+  user said; whatever isn't known yet goes to open questions.
 - `DOCS/quality-targets.md`, if `bakjob-web` is enabled and a quality bar
   was chosen: the thresholds, WCAG level, meta title convention and JSON-LD
   schemas per page type.
@@ -259,9 +268,10 @@ Write `TARGET/.claude/git-guard.json`:
 }
 ```
 
-- `protectedBranches`: `main` plus any other long-lived branch the git
-  workflow names (a `dev` or `staging` branch, release branches as a
-  `protectedPrefixes` entry such as `release/`).
+- `protectedBranches`: `main` plus the Integration branch if there is one,
+  and any other long-lived branch the git workflow names (a `staging`
+  branch, release branches as a `protectedPrefixes` entry such as
+  `release/`).
 - `blockPrMerge`: `true` when Merge = "Always me", otherwise `false`.
 - `repos` (optional): per-repository overrides keyed by the repository's
   folder name, e.g. `{ "api": { "protectedBranches": ["main", "dev"] } }`.

@@ -179,6 +179,54 @@ artifact still has open decisions, build that artifact with the
 
 ---
 
+## Careful: this system already works
+
+*(Only for projects with `bakjob-live`. Bootstrap deletes this section
+otherwise, and drops the "Before fixing a bug" paragraph when there is no
+integration branch.)*
+
+Real people or real data depend on this project today. Not breaking anything
+weighs more than making it neat. Structural changes are allowed, but only
+with full visibility: **warn and wait for a go-ahead** before any of these:
+
+- Renaming, moving or removing existing files, functions, exports, routes or
+  data model fields
+- Changing existing code beyond what the task needs, or in more files than
+  it reasonably needs
+- Changing data models, schemas or indexes (data already stored is affected)
+- Changing shared code many places use: [SHARED_CODE]
+- Changing an API response others already read (shape, field names, status
+  codes)
+- Touching [SENSITIVE_AREAS]
+- Adding, removing or upgrading dependencies, or changing build config
+- Removing code that looks unused (it may be called by another branch, a
+  scheduled job, or by name through automatic registration)
+
+The warning comes **before** the change and looks like this:
+
+> ⚠️ **Structural change**
+> **What:** what changes, and in which files
+> **Why:** why the task needs it
+> **Could affect:** what uses it today (find out with the `impact` skill, don't guess)
+> **Risk:** low / medium / high, and why
+> **How we verify:** tests, manual checks
+> **How we roll back:** how the change is undone
+> **Alternative:** a smaller change, if there is one
+
+Split big changes into small steps that can be reviewed and rolled back one
+at a time. One warning too many beats one too few.
+
+**Before fixing a bug seen in production**, check whether the fix is already
+on [INTEGRATION_BRANCH] and just hasn't been released (`git log
+origin/[RELEASE_BRANCH]..origin/[INTEGRATION_BRANCH] -- <file>`). If it is,
+nothing should be built: say so, and name the risk until the release.
+
+Never run anything that writes to a shared or production database, sends
+email or messages to real people, or moves real money, without asking first.
+Use the `try-locally` skill to test with made-up data instead.
+
+---
+
 ## Clean code standard
 
 - **Names say what a thing is.** A variable, function, or class name should
@@ -296,6 +344,9 @@ above, then delete this section:
 - `[ISSUE_TRACKER]`, `[TRACKER_LOCATION]`, `[TRACKER_WORKFLOW_SKILL]`
   (`linear-dev-workflow`, `github-issues-workflow`, or the line dropped)
 - `[PR_TITLE_CONVENTION]` (or delete that bullet if the project has none)
+- `[SHARED_CODE]`, `[SENSITIVE_AREAS]`, `[INTEGRATION_BRANCH]`,
+  `[RELEASE_BRANCH]` in "Careful: this system already works" (or delete the
+  section if nothing depends on the project yet)
 - The "Configurable options" and "Skills and agents" sections, once the
   project actually has those things.
 

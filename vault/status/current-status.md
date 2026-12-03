@@ -10,7 +10,7 @@ how to install and use it.
 
 ## What's in it
 
-Six plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-plugins-read-project-files.md)):
+Seven plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-plugins-read-project-files.md)):
 
 - **`bakjob-surdeg`** (0.7.0, installed per user): `bootstrap`, `feed`
   (change part of a setup later) and `doctor` (check a setup). Bootstrap has
@@ -27,6 +27,9 @@ Six plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-plug
 - **`bakjob-github`** (0.1.0, per project): `github-issues-workflow`.
 - **`bakjob-linear`** (0.1.0, per project): `linear-dev-workflow`, kept
   concrete ([decision 0003](../decisions/0003-linear-stays-concrete.md)).
+- **`bakjob-live`** (0.1.0, per project, when the project is live):
+  skills `impact`, `try-locally`; the "Careful: this system already works"
+  section of the template.
 - **`bakjob-web`** (0.3.0, per project): skills `design-taste-frontend`
   (short `SKILL.md` + `references/`), `redesign-skill`,
   `content-page-family`, `static-site-deploy`, `web-deploy`, `visual-check`;
@@ -44,7 +47,10 @@ for itself in `.claude/settings.json`.
 
 ## Just finished
 
-The git guard hook in `bakjob-core` (#37). See
+New plugin `bakjob-live` (#39). See
+[progress/2026-12-03-live-plugin.md](../progress/2026-12-03-live-plugin.md).
+
+Before that: The git guard hook in `bakjob-core` (#37). See
 [progress/2026-12-03-git-guard.md](../progress/2026-12-03-git-guard.md).
 
 Before that: `reviewer`, `security-reviewer` and `explain` in `bakjob-core`, plus the

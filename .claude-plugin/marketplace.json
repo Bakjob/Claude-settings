@@ -31,6 +31,12 @@
       "category": "productivity"
     },
     {
+      "name": "bakjob-live",
+      "description": "For projects that real people or real data already depend on: impact analysis before changing shared code, APIs or data models, and trying changes locally in a throwaway environment that never touches real data, keys, email or payments.",
+      "source": "./plugins/bakjob-live",
+      "category": "productivity"
+    },
+    {
       "name": "bakjob-web",
       "description": "Web project tools: SEO, accessibility and performance audits, before/after screenshots of UI changes, anti-slop frontend design, redesign audits, families of similar content pages, and deploys to Vercel, Netlify, Cloudflare Pages, containers or FTP hosting.",
       "source": "./plugins/bakjob-web",

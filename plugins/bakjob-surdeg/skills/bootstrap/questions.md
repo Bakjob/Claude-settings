@@ -31,8 +31,15 @@ Ask together, in one message:
 - **Q Phase:** Where does it start from?
   [Brand new · Prototype / game jam (fast, little process) · Existing code]
 
+- **if Phase is "Existing code", Q Live:** Do real people or real data depend on it today?
+  [Not yet · Yes: real users or real data · Yes, and money or records that must be right (payments, bookkeeping, health)]
+
 *"Prototype / game jam" lowers the recommended process level in every later
 round (light vault, no tracker, straight to main allowed).*
+
+*"Live" (either yes) recommends `bakjob-live` in round 12 and adds the
+"Careful: this system already works" section to `CLAUDE.md`. The second
+yes also recommends "Grill me" in round 11 and the full tracker loop.*
 
 ## Round 3: Stack
 
@@ -70,6 +77,8 @@ English plus "Other".*
 
 - **Q Host:** [GitHub · GitLab · Local git only · No git yet]
 - **Q Branches:** [Feature branch + PR for everything but trivial fixes · Straight to main · Feature branch without PR (merge locally)]
+- **if branches and Live, Q Integration branch:** Do changes collect on a branch (e.g. `dev`) before they are released from `main`?
+  [No, PRs go straight to main · Yes (name it)]
 - **Q Merge:** Who merges? [Always me · Claude may merge when everything is green]
 - **Q Autonomy:** What may Claude do on its own once a change is verified?
   [Commit, push and open the PR without asking · Commit on its own, ask before pushing · Ask before every commit]
@@ -138,8 +147,19 @@ Then, as a plain message, the identifiers the chosen tracker needs:
   game: [itch.io · Steam · Web (static hosting) · Not yet]
 - **if Website or public Web app, Q Quality bar:** [Lighthouse 90+ and WCAG 2.2 AA · Stricter (95+, AAA where practical) · Not yet]
 
+- **if Live, Q Sensitive areas (multiSelect):** What should Claude never touch without a warning first?
+  [Login and permissions · Payments and billing · Scheduled jobs and outgoing email or messages · Integrations with other systems]
+  *Pre-select what pre-flight found in the code (an auth folder, a payment
+  SDK, a cron setup).*
+
 If a deploy target was chosen, ask as a plain message for the domain and
 anything the host needs (FTP target folder, project name on the platform).
+
+If Live, confirm as a plain message which shared code counts as "used in
+many places" (pre-flight proposes it: middleware, auth, utils, config,
+global state, shared components), and how to start the app with a throwaway
+database for `try-locally` if the user knows (else it becomes an open
+question).
 
 ## Round 12: Plugins
 
@@ -154,6 +174,7 @@ table (plugin, what it brings, why it fits), and ask
 | `bakjob-github` | `github-issues-workflow` | Tracker = GitHub Issues |
 | `bakjob-linear` | `linear-dev-workflow` | Tracker = Linear |
 | `bakjob-game` | `engine-conventions`, `playtest`, `game-release`, `game-accessibility`; agent `performance-auditor` | Game |
+| `bakjob-live` | `impact`, `try-locally` | Live is yes |
 | `bakjob-web` | `design-taste-frontend`, `redesign-skill`, `content-page-family`, `static-site-deploy`, `web-deploy`, `visual-check`; agent `seo-a11y-auditor` | Website or Web app |
 
 Only the accepted plugins go into the project, so a game project never gets

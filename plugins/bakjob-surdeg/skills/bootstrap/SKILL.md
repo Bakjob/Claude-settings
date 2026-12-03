@@ -34,7 +34,7 @@ question and say so in the summary.
 
 **How the pieces fit.** This plugin only bootstraps. The everyday skills and
 agents live in the other plugins of the library (`bakjob-core`,
-`bakjob-github`, `bakjob-linear`, `bakjob-web`, `bakjob-game`). They hold no
+`bakjob-github`, `bakjob-linear`, `bakjob-live`, `bakjob-web`, `bakjob-game`). They hold no
 project values; they read them from the project's files as
 [project-facts.md](project-facts.md) describes. So bootstrap does two
 things: writes those files from the interview, and puts the right skills and
