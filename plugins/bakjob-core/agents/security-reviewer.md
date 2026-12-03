@@ -14,7 +14,7 @@ You review this project's code for security problems. Its `CLAUDE.md` says what 
 
 ## What to review
 
-If the request doesn't say: the current branch against its base branch (the "Git workflow" section of `CLAUDE.md`, default `main`), plus uncommitted changes, plus the code the change calls into.
+If the request doesn't say: the current branch against its base branch (the "Git workflow" section of `CLAUDE.md`, default `main`), plus uncommitted changes, plus the code the change calls into. With a "Repositories" section in `CLAUDE.md`, use `git -C <path>` per listed repository.
 
 ## Focus
 

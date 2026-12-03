@@ -81,6 +81,21 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   one line each, what they bring.
 - Delete the template's "Filling in this template" section.
 
+### Setup in its own repository
+
+With Layout "its own repository" (round 2):
+
+- **Repositories section:** one row per code repository: folder name, path
+  relative to `TARGET` (`../api`), one line on what it is, its base branch.
+  `[SETUP_REPO_COMMITS]` from the Setup commits answer, e.g. "commit and
+  push changes to `CLAUDE.md`, `.claude/` and the vault as they happen,
+  straight on `main`; pull with rebase first, and stop and ask on a
+  conflict". Otherwise delete the section.
+- **Git workflow** describes the code repositories; name the base branch
+  per repository when they differ.
+- Stack, commands and CI belong to the code repositories. Write nothing
+  into them unless the summary listed the file and the user approved it.
+
 ## 2. Vault
 
 Skip if Vault = None (then `DOCS` is just a folder for `hard-rules.md` and
@@ -125,6 +140,15 @@ describes.
   If `bakjob-live` is enabled, add `## Isolated test environment` in the
   shape [project-facts.md](project-facts.md) describes, filled from what the
   user said; whatever isn't known yet goes to open questions.
+- With the setup in its own repository, every command in `running.md` says
+  which repository it runs in (`cd ../api && pnpm test`, or a
+  `### api` subsection per repository under each heading).
+- `DOCS/map/<repo>.md` per code repository, if map/ was chosen: front
+  matter `checked_against: <short commit of the base branch>`, then what it
+  does, what it talks to (calls in and out, shared data, shared packages),
+  and what breaks elsewhere when it changes. Fill it from pre-flight's
+  reading; mark what isn't known yet. A `map/README.md` lists the files and
+  the connections that are easy to miss.
 - `DOCS/quality-targets.md`, if `bakjob-web` is enabled and a quality bar
   was chosen: the thresholds, WCAG level, meta title convention and JSON-LD
   schemas per page type.
@@ -252,6 +276,10 @@ from Permissions:
 - **Careful:** allow nothing extra.
 - Always deny `Bash(git push --force:*)`, `Bash(git push -f:*)`,
   `Read(./.env)` and `Read(./.env.*)`.
+- With the setup in its own repository: `permissions.additionalDirectories`
+  lists each code repository's path (`../api`), so Claude can read and edit
+  them from the setup folder, and the `.env` denies are repeated per
+  repository (`Read(../api/.env)`, `Read(../api/.env.*)`).
 
 If Formatter = Yes, add a hook that formats each file Claude edits (needs
 `jq`; check `command -v jq` first and tell the user if it's missing):
@@ -301,7 +329,9 @@ Write `TARGET/.claude/git-guard.json`:
 - `blockPrMerge`: `true` when Merge = "Always me", otherwise `false`.
 - `repos` (optional): per-repository overrides keyed by the repository's
   folder name, e.g. `{ "api": { "protectedBranches": ["main", "dev"] } }`.
-  Needed only when Claude works in several repositories from one folder.
+  With the setup in its own repository, write one entry per code repository
+  and set the top-level `protectedBranches` to what the setup repository
+  needs (`[]` when Claude commits there straight to `main`).
 
 `bakjob-core` ships the hook; in plugin mode nothing else is needed. In copy
 mode, add it to `TARGET/.claude/settings.json` yourself:
@@ -342,6 +372,11 @@ user."
   existing one.
 - If LFS = Yes: `.gitattributes` tracking the stack's binary asset types
   (images, audio, models, fonts). Check `git lfs version` first.
+- With the setup in its own repository: `git init` in `TARGET` and a
+  `.gitignore` with `.claude/settings.local.json`. Suggest a **private**
+  remote: the vault describes the code and the people working on it. The
+  stack's `.gitignore`, LFS and CI go into the code repositories only if the
+  summary listed them there.
 - If Host is set and there is no repo yet: `git init`. Creating a remote
   (`gh repo create`) only if the user approved it in the summary.
 - If CI = GitHub Actions: `.github/workflows/ci.yml` running install, lint,

@@ -75,7 +75,7 @@ What it asks about:
 
 | | |
 |---|---|
-| **Project** | name, pitch, website / web app / game / other, solo or team |
+| **Project** | name, pitch, website / web app / game / other, solo or team, whether it is live, where the setup lives (in the project, or in its own repository next to the code) |
 | **Stack** | framework, or engine, 2D/3D and platform for games; package manager |
 | **Language** | for code, docs, UI and commits separately; the language Claude talks to you in |
 | **Version control** | GitHub / GitLab / local, branches + PRs or straight to main, who merges, what Claude may commit and push alone, commit style, Git LFS |
@@ -86,8 +86,9 @@ What it asks about:
 
 ## What you get
 
-See [`examples/`](examples/) for two complete results: a Godot game and an
-Astro website.
+See [`examples/`](examples/) for three complete results: a Godot game, an Astro
+website, and a live web app whose setup lives next to its two code
+repositories.
 
 ```
 your-project/
@@ -98,6 +99,17 @@ your-project/
 │                          project": skills/ and agents/ here too)
 ├── vault/                 hard rules, how to run it, decisions, progress, status
 └── .gitignore, CI         if you asked for them
+```
+
+Or, if you choose to keep the setup out of the code (several repositories,
+colleagues who don't use Claude, a client's or public repository), in a
+repository of its own next to the code, where you start Claude:
+
+```
+work/
+├── your-project-setup/    CLAUDE.md, .claude/, vault/ (with a map of the repositories)
+├── api/                   code, untouched by bootstrap
+└── web/                   code, untouched by bootstrap
 ```
 
 With the defaults, every change in your project then follows one loop:

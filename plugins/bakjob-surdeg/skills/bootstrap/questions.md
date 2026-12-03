@@ -31,6 +31,19 @@ Ask together, in one message:
 - **Q Phase:** Where does it start from?
   [Brand new · Prototype / game jam (fast, little process) · Existing code]
 
+- **Q Layout:** Where should the Claude setup (`CLAUDE.md`, `.claude/`, the vault) live?
+  [In the project's own repository · In its own repository, next to the code repositories]
+  *Recommend "its own repository" when pre-flight finds sibling folders that
+  are git repositories, when the project spans several repositories, or when
+  the user mentions that others in the code repository don't use Claude, or
+  that it is a client's or a public repository and the notes should stay
+  private. Otherwise recommend the project's own repository.*
+- **if Layout is "its own repository", Q Setup commits:** How should Claude handle commits to the setup repository itself?
+  [Commit and push setup changes on its own, as they happen · Commit on its own, ask before pushing · Ask first]
+  *Then, as a plain message: confirm the folder name for the setup
+  (default `<project>-setup`, next to the code), and for each code
+  repository pre-flight found (or the user names): its folder, one line on
+  what it is, and its base branch.*
 - **if Phase is "Existing code", Q Live:** Do real people or real data depend on it today?
   [Not yet · Yes: real users or real data · Yes, and money or records that must be right (payments, bookkeeping, health)]
 
@@ -138,8 +151,9 @@ Then, as a plain message, the identifiers the chosen tracker needs:
 - **Q Vault:** [Full: decisions + progress + status · Light: status + decisions only · None]
 - **if vault, Q Folder:** [vault/ · docs/]
 - **if vault, Q Extra folders (multiSelect):**
-  [game-design/ · design/ (UI, brand) · content/ · architecture/]
-  *Pre-recommend game-design/ for Game, design/ for Website.*
+  [game-design/ · design/ (UI, brand) · content/ · architecture/ · map/ (one file per code repository)]
+  *Pre-recommend game-design/ for Game, design/ for Website, map/ when the
+  setup lives in its own repository next to more than one code repository.*
 - **if vault, Q Obsidian:** Open the vault in Obsidian? [Yes · No]
 
 ## Round 11: How Claude works

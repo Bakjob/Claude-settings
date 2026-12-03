@@ -8,6 +8,9 @@ description: Use at the start or end of implementing any task in a project track
 Issues are tracked with GitHub Issues through the `gh` CLI. The repo
 (`REPO` below, `owner/name`) is named in the "Issue tracker" section of the
 project's `CLAUDE.md`; if it isn't, use `gh repo view --json nameWithOwner`.
+When the setup lives in its own repository next to the code (a
+"Repositories" section in `CLAUDE.md`), always pass `-R REPO`: the folder
+Claude runs in is not the repository the issues belong to.
 That section also says whether the project uses the full In Review loop below
 or the simple flow, and which PR title convention it follows.
 State lives in two labels, since GitHub issues are only open or closed:

@@ -28,7 +28,10 @@ question and say so in the summary.
   https://github.com/Bakjob/Claude-settings` into a temp folder and delete it
   when done.
 - **Target** (`TARGET`): the project being set up. Default to the current
-  working directory (its git root if it has one). If the library itself was
+  working directory (its git root if it has one). With Layout "its own
+  repository" (round 2), `TARGET` is the setup folder next to the code
+  repositories, and the code repositories are only read, never written,
+  unless the summary lists a file there and the user approved it. If the library itself was
   pasted into the target, `LIB` is a subfolder of `TARGET`; never treat
   `LIB/vault/` as the project's vault, it is the library's own history.
 
@@ -47,7 +50,9 @@ Confirm `TARGET` with the user in round 1 before writing anything.
 ## Steps
 
 1. **Pre-flight.** Look at `TARGET`: is it empty, does it already have code,
-   a `CLAUDE.md`, a `.claude/` folder, a git repo, a remote? If code exists,
+   a `CLAUDE.md`, a `.claude/` folder, a git repo, a remote? Also list the
+   sibling folders in its parent that are git repositories: they suggest the
+   setup could live in its own repository (round 2, Layout). If code exists,
    read enough of it (manifest files, top-level layout) to detect the stack,
    so the stack questions become confirmations instead of open questions.
    If `CLAUDE.md` or `.claude/` already exist, ask whether to merge into

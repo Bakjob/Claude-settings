@@ -1,6 +1,6 @@
 {
   "name": "bakjob-core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Everyday workflow for a bootstrapped project: git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a reviewer and a security reviewer, explanations of domain terms, a config-value auditor, the question desk artifact, and a git guard hook that protects the branches you name.",
   "author": {
     "name": "Bakjob"

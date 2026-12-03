@@ -11,7 +11,7 @@ You review work in this project before it goes further. Its `CLAUDE.md` says wha
 
 If the request doesn't say:
 
-- **Code:** the current branch against its base branch (the "Git workflow" section of `CLAUDE.md` names it; default `main`): `git diff origin/<base>...HEAD`, plus uncommitted changes (`git diff`, `git diff --staged`).
+- **Code:** the current branch against its base branch (the "Git workflow" section of `CLAUDE.md` names it; default `main`): `git diff origin/<base>...HEAD`, plus uncommitted changes (`git diff`, `git diff --staged`). If `CLAUDE.md` has a "Repositories" section, the code is in the repositories it lists, next to the folder you run in: use `git -C <path>` and each repository's base branch.
 - **A plan:** the plan text you were given, checked against the code it would change.
 
 Read the code around the diff, not only the diff. A change is correct or wrong in context.

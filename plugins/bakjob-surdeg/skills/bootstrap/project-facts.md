@@ -22,6 +22,11 @@ bootstrapped.
     `git remote get-url origin`).
   - Linear: workspace slug, team, project, issue prefix, and the foundational
     blocker issues once they exist.
+- **"Repositories" section** (only when the setup lives in its own
+  repository next to the code): each code repository's folder, path, role
+  and base branch. Skills that run git or project commands use
+  `git -C <path>` per repository; tracker skills pass the repository
+  explicitly.
 - **"Git workflow" section:** the base branch (default `main`; `reviewer`
   and `security-reviewer` diff against it), branch naming, who merges, what
   Claude may do without asking.
@@ -88,6 +93,14 @@ One section per command group, each with the exact command:
   domain and branch, the environment variable names (never values) and
   where they're set, deploy and rollback steps, and post-launch steps
   (search console). Used by `static-site-deploy` and `web-deploy`.
+
+## `DOCS/map/` (optional)
+
+One file per code repository: `checked_against` (the commit the file was
+last checked against) in front matter, then what it does, what it connects
+to, and what breaks elsewhere when it changes. `map/README.md` lists the
+easy-to-miss connections. `impact` starts here. A file whose repository
+has moved far past `checked_against` is checked before it is trusted.
 
 ## `DOCS/quality-targets.md` (web projects)
 

@@ -20,6 +20,33 @@ most.
 
 ---
 
+## Repositories
+
+*(Only when the setup lives in its own repository next to the code.
+Bootstrap deletes this section otherwise.)*
+
+This folder holds only the Claude setup: this file, `.claude/` and
+[DOCS_DIR]. It is a git repository of its own. The code lives in the
+repositories next to it:
+
+| Repository | Path | What it is | Base branch |
+|---|---|---|---|
+[REPO_ROWS]
+
+- **Start Claude in this folder.** Started inside a code repository, Claude
+  loads neither this file, nor the skills, nor the git guard.
+- Run git and project commands in the repository they belong to:
+  `git -C ../<repo> ...`, or a `cd` in the same command. `running.md` names
+  the repository for each command.
+- Before working in a repository, read its file in `[DOCS_DIR]/map/` if
+  there is one: what it does, how it connects to the others, what breaks if
+  it changes. When the map disagrees with the code, fix the map in the same
+  answer and update its `checked_against` commit.
+- The code repositories follow the Git workflow below. This setup
+  repository: [SETUP_REPO_COMMITS]
+
+---
+
 ## Who you're working with
 
 *(Only for a team where people work differently. Bootstrap deletes this
@@ -384,6 +411,8 @@ above, then delete this section:
 - `[ISSUE_TRACKER]`, `[TRACKER_LOCATION]`, `[TRACKER_WORKFLOW_SKILL]`
   (`linear-dev-workflow`, `github-issues-workflow`, or the line dropped)
 - `[PR_TITLE_CONVENTION]` (or delete that bullet if the project has none)
+- `[REPO_ROWS]`, `[SETUP_REPO_COMMITS]` in "Repositories" (or delete the
+  section when the setup lives in the project's own repository)
 - `[PEOPLE_ROWS]`, `[PERSONAL_SECTIONS]` in "Who you're working with" (or
   delete the section for a solo project)
 - `[WORKING_STYLE_BULLETS]` in "Working style" (the chosen options, or

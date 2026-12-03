@@ -1,0 +1,41 @@
+{
+  "extraKnownMarketplaces": {
+    "bakjob": {
+      "source": {
+        "source": "github",
+        "repo": "Bakjob/Claude-settings"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "bakjob-core@bakjob": true,
+    "bakjob-github@bakjob": true,
+    "bakjob-live@bakjob": true,
+    "bakjob-web@bakjob": true
+  },
+  "permissions": {
+    "additionalDirectories": ["../harbor-api", "../harbor-web"],
+    "allow": [
+      "Bash(npm run lint:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run check:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(../harbor-api/.env)",
+      "Read(../harbor-api/.env.*)",
+      "Read(../harbor-web/.env)",
+      "Read(../harbor-web/.env.*)"
+    ]
+  }
+}

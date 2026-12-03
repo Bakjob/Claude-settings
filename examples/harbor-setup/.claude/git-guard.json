@@ -1,0 +1,9 @@
+{
+  "protectedBranches": [],
+  "protectedPrefixes": [],
+  "blockPrMerge": true,
+  "repos": {
+    "harbor-api": { "protectedBranches": ["dev", "main"] },
+    "harbor-web": { "protectedBranches": ["dev", "main"] }
+  }
+}

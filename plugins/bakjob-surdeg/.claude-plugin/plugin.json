@@ -1,6 +1,6 @@
 {
   "name": "bakjob-surdeg",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Sourdough starter for new projects: bootstrap interviews you about stack, languages, version control, issue tracking, testing and workflow, then writes CLAUDE.md, a vault and .claude/settings.json and enables the right bakjob plugins (or copies their skills and agents into the project). feed changes part of the setup later; doctor checks it.",
   "author": {
     "name": "Bakjob"

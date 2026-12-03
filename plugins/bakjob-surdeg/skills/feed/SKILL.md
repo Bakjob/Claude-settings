@@ -77,6 +77,13 @@ live.
      them with a link back; the old tracker stays read-only.
    - Straight to main → branches and PRs: if there's uncommitted work on
      `main`, move it to a branch first.
+   - Setup in the project's repository → its own repository: create the
+     setup folder next to the code, move `CLAUDE.md`, `.claude/` and the
+     vault there (show the list first), add the "Repositories" section,
+     `additionalDirectories` and the git guard's `repos` entries, and
+     remove the moved files from the code repository in a commit there, on a
+     branch, through its normal flow. The code repository's history keeps the
+     old files. The reverse move works the same way.
    - Vault None → Light/Full: create it from `vault-template/` and seed
      `current-status.md` from the git history.
 
