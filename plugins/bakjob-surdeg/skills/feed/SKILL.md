@@ -48,8 +48,9 @@ live.
    - **Copy:** needs the library as `LIB` (resolve it as bootstrap's
      [SKILL.md](../bootstrap/SKILL.md) says: the marketplace clone, else a
      shallow clone into a temp folder, asked first and deleted after).
-     *Add* a plugin: copy its `skills/*/` and `agents/*.md` into
-     `.claude/` as in generate.md step 4. *Remove* one: delete only the
+     *Add* a plugin: copy its `skills/*/`, `agents/*.md` and `scripts/`
+     into `.claude/` as in generate.md step 4 (and register the git guard
+     hook as in step 6). *Remove* one: delete only the
      skills and agents of that plugin, and show any that were edited by hand
      first. *Refresh*: `diff -r` each copied skill and agent against `LIB`,
      show which files differ, and overwrite only what the user accepts; a

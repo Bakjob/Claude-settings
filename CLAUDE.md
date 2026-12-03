@@ -4,10 +4,10 @@
 into another project to bootstrap it, ignore this file and follow
 `BOOTSTRAP.md` instead.*
 
-A Claude Code marketplace (`bakjob`) with six plugins under `plugins/`:
+A Claude Code marketplace (`bakjob`) with seven plugins under `plugins/`:
 `bakjob-surdeg` (the `bootstrap` skill, which interviews the user about a new
 project and writes its setup) and the per-project plugins `bakjob-core`,
-`bakjob-github`, `bakjob-linear`, `bakjob-web` and `bakjob-game`. Their skills hold no
+`bakjob-github`, `bakjob-linear`, `bakjob-live`, `bakjob-web` and `bakjob-game`. Their skills hold no
 project values; they read them from the project's files, as
 `plugins/bakjob-surdeg/skills/bootstrap/project-facts.md` describes.
 `README.md` explains the layout; `vault/` is the library's own memory. Read `vault/status/current-status.md` before starting real work.
@@ -86,6 +86,7 @@ Run these before calling a change done:
   `project-facts.md`; a new value a skill needs gets added there first.
 - A skill that ships HTML/JS (like `artifact-question-desk`) still passes
   `node --check` on its script.
+- `node --test` passes (the tests in `tests/`, e.g. for the git guard).
 
 ---
 

@@ -34,7 +34,7 @@ question and say so in the summary.
 
 **How the pieces fit.** This plugin only bootstraps. The everyday skills and
 agents live in the other plugins of the library (`bakjob-core`,
-`bakjob-github`, `bakjob-linear`, `bakjob-web`, `bakjob-game`). They hold no
+`bakjob-github`, `bakjob-linear`, `bakjob-live`, `bakjob-web`, `bakjob-game`). They hold no
 project values; they read them from the project's files as
 [project-facts.md](project-facts.md) describes. So bootstrap does two
 things: writes those files from the interview, and puts the right skills and
@@ -73,8 +73,8 @@ Confirm `TARGET` with the user in round 1 before writing anything.
 
 5. **Verify.** No `[BRACKETED_PLACEHOLDER]` may remain in any generated
    file (grep for `\[[A-Z][A-Z0-9_]+[^]]*\]`; skip the copied `bootstrap`
-   skill, whose templates keep theirs), `.claude/settings.json` must parse as
-   JSON, in copy mode must list no `bakjob` plugin, in plugin mode must list
+   skill, whose templates keep theirs), `.claude/settings.json` (and
+   `.claude/git-guard.json`, if written) must parse as JSON, in copy mode must list no `bakjob` plugin, in plugin mode must list
    the enabled plugins, and every fact [project-facts.md](project-facts.md)
    names for the accepted plugins must be present. In copy mode, every skill
    and agent of the accepted plugins must exist under `.claude/`. Fix
