@@ -29,6 +29,14 @@ bootstrapped.
   line such as "new to the domain, use analogies" in the user's working
   style.
 
+## `.claude/git-guard.json` (optional)
+
+Read by `bakjob-core`'s git guard hook: `protectedBranches`,
+`protectedPrefixes`, `blockPrMerge` and optional per-repository `repos`
+overrides, as [generate.md](generate.md) step 6 shows. Without the file the
+hook does nothing. It must agree with the "Git workflow" section of
+`CLAUDE.md`.
+
 ## `DOCS/security.md` (optional)
 
 Known security weaknesses that aren't fixed yet, one row each: where, what,

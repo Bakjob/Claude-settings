@@ -150,7 +150,7 @@ table (plugin, what it brings, why it fits), and ask
 
 | Plugin | Brings | Recommend when |
 |---|---|---|
-| `bakjob-core` | `git-checkpoint`, `vault-update`, `new-decision`, `smoke-test`, `test-all-branches`, `artifact-question-desk`, `explain`; agents `architect`, `reviewer`, `security-reviewer`, `test-runner`, `vault-scribe`, `smoke-test-runner`, `config-value-auditor` | almost always; skip only for a throwaway prototype with no git and no vault |
+| `bakjob-core` | `git-checkpoint`, `vault-update`, `new-decision`, `smoke-test`, `test-all-branches`, `artifact-question-desk`, `explain`; agents `architect`, `reviewer`, `security-reviewer`, `test-runner`, `vault-scribe`, `smoke-test-runner`, `config-value-auditor`; a git guard hook | almost always; skip only for a throwaway prototype with no git and no vault |
 | `bakjob-github` | `github-issues-workflow` | Tracker = GitHub Issues |
 | `bakjob-linear` | `linear-dev-workflow` | Tracker = Linear |
 | `bakjob-game` | `engine-conventions`, `playtest`, `game-release`, `game-accessibility`; agent `performance-auditor` | Game |

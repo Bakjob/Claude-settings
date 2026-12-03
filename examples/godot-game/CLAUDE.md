@@ -259,6 +259,9 @@ One human and several Claude sessions work in this repository. The rules:
   fast earlier."
 - Commit messages follow the repo's existing tone: direct, states what
   changed and often why, no filler, no em dashes.
+- A hook enforces this (`.claude/git-guard.json`). Never try to get around
+  it; if it blocks something that should be allowed, say so and change the
+  file with the user.
 
 ---
 

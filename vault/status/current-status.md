@@ -12,17 +12,18 @@ how to install and use it.
 
 Six plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-plugins-read-project-files.md)):
 
-- **`bakjob-surdeg`** (0.6.1, installed per user): `bootstrap`, `feed`
+- **`bakjob-surdeg`** (0.7.0, installed per user): `bootstrap`, `feed`
   (change part of a setup later) and `doctor` (check a setup). Bootstrap has
   `SKILL.md` (flow), `questions.md` (13 interview rounds), `generate.md`
   (what each answer writes), `project-facts.md` (where the other plugins
   look things up), and its own templates `CLAUDE-template.md` and
   `vault-template/`.
-- **`bakjob-core`** (0.2.0, per project): skills `git-checkpoint`,
+- **`bakjob-core`** (0.3.0, per project): skills `git-checkpoint`,
   `vault-update`, `new-decision`, `smoke-test`, `test-all-branches`,
   `artifact-question-desk`, `explain`; agents `architect`, `reviewer`,
   `security-reviewer`, `test-runner`, `vault-scribe`,
-  `smoke-test-runner`, `config-value-auditor`.
+  `smoke-test-runner`, `config-value-auditor`; hook: the git guard
+  (`scripts/guard-git.js`, tests in `tests/`).
 - **`bakjob-github`** (0.1.0, per project): `github-issues-workflow`.
 - **`bakjob-linear`** (0.1.0, per project): `linear-dev-workflow`, kept
   concrete ([decision 0003](../decisions/0003-linear-stays-concrete.md)).
@@ -43,7 +44,10 @@ for itself in `.claude/settings.json`.
 
 ## Just finished
 
-`reviewer`, `security-reviewer` and `explain` in `bakjob-core`, plus the
+The git guard hook in `bakjob-core` (#37). See
+[progress/2026-12-03-git-guard.md](../progress/2026-12-03-git-guard.md).
+
+Before that: `reviewer`, `security-reviewer` and `explain` in `bakjob-core`, plus the
 "Review before reporting" section in the template (#35). See
 [progress/2026-12-03-review-agents.md](../progress/2026-12-03-review-agents.md).
 

@@ -72,7 +72,12 @@ something is stale or missing that a skill will ask for later) or
    progress entry records.
 
 6. **Git.** Uncommitted work sitting on `main` when the workflow says
-   branches; `.gitignore` covering the stack's generated folders, `.env*`,
+   branches; the git guard: `.claude/git-guard.json` exists and parses when
+   `bakjob-core` is on and the workflow says branches (Warning if not), its
+   branches and `blockPrMerge` match the "Git workflow" section, `node
+   --version` works (Warning: the guard silently stays off without Node),
+   and in copy mode `.claude/scripts/guard-git.js` exists and
+   `.claude/settings.json` registers it; `.gitignore` covering the stack's generated folders, `.env*`,
    and `.visual-check/` for web; Git LFS set up if the repo has large binary
    assets (`git lfs ls-files`, `.gitattributes`).
 
