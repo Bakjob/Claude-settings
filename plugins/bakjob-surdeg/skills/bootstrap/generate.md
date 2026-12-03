@@ -33,7 +33,12 @@ Start from `SKILL_DIR/CLAUDE-template.md` and write `TARGET/CLAUDE.md`:
   build what was asked. Drop the `artifact-question-desk` sentence if the
   user chose terminal questions.
 - **Clean code:** keep it for "The template's clean code standard"; for "Lighter", keep only
-  the names, no-dead-code and comments-explain-why bullets.
+  the names, no-dead-code, comments-explain-why and write-down-what-was-hard
+  bullets.
+- **Review before reporting:** keep it when `bakjob-core` is enabled. Drop
+  the security bullet for a project with no login, users or personal data
+  (a static site, a single-player game); add it back with `feed` when that
+  changes. Without `bakjob-core`, keep only the last bullet.
 - **Git workflow:** rewrite the bullets to match the answers, not the
   template's defaults: branch strategy, who merges, what Claude may do
   without asking, commit style, PR title convention. If there is no git,

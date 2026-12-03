@@ -1,6 +1,6 @@
 # Current status
 
-Last updated: 2026-10-07
+Last updated: 2026-12-03
 
 ## What this repo is
 
@@ -12,15 +12,16 @@ how to install and use it.
 
 Six plugins under `plugins/` ([decision 0008](../decisions/0008-per-project-plugins-read-project-files.md)):
 
-- **`bakjob-surdeg`** (0.6.0, installed per user): `bootstrap`, `feed`
+- **`bakjob-surdeg`** (0.6.1, installed per user): `bootstrap`, `feed`
   (change part of a setup later) and `doctor` (check a setup). Bootstrap has
   `SKILL.md` (flow), `questions.md` (13 interview rounds), `generate.md`
   (what each answer writes), `project-facts.md` (where the other plugins
   look things up), and its own templates `CLAUDE-template.md` and
   `vault-template/`.
-- **`bakjob-core`** (0.1.0, per project): skills `git-checkpoint`,
+- **`bakjob-core`** (0.2.0, per project): skills `git-checkpoint`,
   `vault-update`, `new-decision`, `smoke-test`, `test-all-branches`,
-  `artifact-question-desk`; agents `architect`, `test-runner`, `vault-scribe`,
+  `artifact-question-desk`, `explain`; agents `architect`, `reviewer`,
+  `security-reviewer`, `test-runner`, `vault-scribe`,
   `smoke-test-runner`, `config-value-auditor`.
 - **`bakjob-github`** (0.1.0, per project): `github-issues-workflow`.
 - **`bakjob-linear`** (0.1.0, per project): `linear-dev-workflow`, kept
@@ -42,7 +43,11 @@ for itself in `.claude/settings.json`.
 
 ## Just finished
 
-Plugin install is the default again; copying skills and agents into the
+`reviewer`, `security-reviewer` and `explain` in `bakjob-core`, plus the
+"Review before reporting" section in the template (#35). See
+[progress/2026-12-03-review-agents.md](../progress/2026-12-03-review-agents.md).
+
+Before that: plugin install is the default again; copying skills and agents into the
 project is the round 12 option (#32,
 [decision 0010](../decisions/0010-plugin-install-is-the-default.md), which
 supersedes 0009). See

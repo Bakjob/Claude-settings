@@ -14,7 +14,7 @@
     },
     {
       "name": "bakjob-core",
-      "description": "Everyday workflow for a bootstrapped project: git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a config-value auditor and the question desk artifact.",
+      "description": "Everyday workflow for a bootstrapped project: git checkpoints, vault upkeep and decision records, smoke tests, a test runner, an architect for hard plans, a reviewer and a security reviewer, explanations of domain terms, a config-value auditor and the question desk artifact.",
       "source": "./plugins/bakjob-core",
       "category": "productivity"
     },
